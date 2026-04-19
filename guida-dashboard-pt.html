@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guida · Uma companheira silenciosa</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          linen: {
+            50:  '#fdfaf3',
+            100: '#faf5ea',
+            200: '#f3ecdc',
+            300: '#ebe1ca',
+            400: '#ddd0b2',
+            500: '#c8b793',
+            600: '#a38f69',
+          },
+          ink: {
+            50:  '#f4f0e8',
+            100: '#ddd4c4',
+            200: '#b9ac96',
+            300: '#8c7d66',
+            400: '#5c5044',
+            500: '#3d3328',
+            600: '#2e2820',
+            700: '#1f1b15',
+          },
+          terra: {
+            50:  '#fbf1ea',
+            100: '#f4dcca',
+            200: '#e6b99c',
+            300: '#d39571',
+            400: '#c28068',
+            500: '#a26249',
+            600: '#7e4a36',
+          },
+          sage: {
+            50:  '#f1f3ea',
+            100: '#dce2c9',
+            200: '#bcc7a0',
+            300: '#9cb07d',
+            400: '#8ea27a',
+            500: '#6b8459',
+            600: '#516441',
+          },
+          amber: {
+            100: '#f4e4c0',
+            200: '#e8cc92',
+            300: '#d4a862',
+            400: '#b7873f',
+          },
+          dusk: {
+            200: '#bba3a0',
+            300: '#9c817e',
+            400: '#7a6262',
+            500: '#5b4848',
+          },
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          serif: ['Fraunces', 'Georgia', 'serif'],
+        }
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { font-family: 'Inter', system-ui, sans-serif; }
+  .font-serif { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.01em; }
+
+  html, body {
+    background: #faf5ec;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(212, 168, 98, 0.12) 0%, transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(142, 162, 122, 0.10) 0%, transparent 55%),
+      radial-gradient(circle at 30% 70%, rgba(194, 128, 104, 0.07) 0%, transparent 45%);
+    background-attachment: fixed;
+    color: #2e2820;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(92, 80, 68, 0.2); border-radius: 3px; }
+
+  .paper {
+    background: rgba(255, 252, 244, 0.7);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(92, 80, 68, 0.08);
+  }
+  .paper-warm {
+    background: rgba(250, 241, 228, 0.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(92, 80, 68, 0.08);
+  }
+  .paper-deep {
+    background: linear-gradient(135deg, rgba(255, 252, 244, 0.85), rgba(243, 236, 220, 0.55));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(92, 80, 68, 0.1);
+  }
+
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes breathe { 0%,100% { opacity:0.7; transform:scale(1); } 50% { opacity:1; transform:scale(1.08); } }
+  @keyframes softPulse { 0%,100% { opacity:0.5; } 50% { opacity:1; } }
+  @keyframes typing { 0% { opacity: 0.3; } 50% { opacity: 1; } 100% { opacity: 0.3; } }
+  @keyframes arrive { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  @keyframes fieldPulse { 0%,100% { transform: scale(1); opacity: 0.4; } 50% { transform: scale(1.4); opacity: 0; } }
+
+  .animate-fade-in { animation: fadeInUp 0.7s ease-out forwards; }
+  .animate-breathe { animation: breathe 4s ease-in-out infinite; }
+  .animate-soft-pulse { animation: softPulse 3s ease-in-out infinite; }
+  .animate-float { animation: float 5s ease-in-out infinite; }
+  .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+  .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+  .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+  .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+
+  .nav-item { transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+  .nav-item:hover { transform: translateX(3px); background: rgba(194, 128, 104, 0.08); }
+  .nav-item.active {
+    background: rgba(194, 128, 104, 0.12);
+    border-left: 2px solid #c28068;
+  }
+  .nav-item.active .nav-title { color: #a26249; }
+
+  .section { display: none; animation: fadeInUp 0.6s ease-out; }
+  .section.active { display: block; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .kpi-card { transition: all 0.3s ease; }
+  .kpi-card:hover { transform: translateY(-3px); box-shadow: 0 20px 50px -20px rgba(92, 80, 68, 0.2); }
+
+  .slider-track {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, #c28068 0%, #c28068 var(--val), rgba(92,80,68,0.15) var(--val), rgba(92,80,68,0.15) 100%);
+    outline: none;
+  }
+  .slider-track::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #c28068;
+    cursor: pointer;
+    box-shadow: 0 0 0 6px rgba(194, 128, 104, 0.15);
+    transition: transform 0.15s, box-shadow 0.3s;
+  }
+  .slider-track::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 10px rgba(194, 128, 104, 0.2);
+  }
+
+  .inbox-row { transition: all 0.35s ease; }
+  .inbox-row:hover { background: rgba(194, 128, 104, 0.04); }
+
+  .message-bubble { animation: arrive 0.5s ease-out; }
+
+  .typing-dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #c28068;
+    margin: 0 1px;
+    animation: typing 1.2s ease-in-out infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+  .field-ring {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .field-ring::before, .field-ring::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1.5px solid #c28068;
+    animation: fieldPulse 3s ease-out infinite;
+  }
+  .field-ring::after { animation-delay: 1.5s; }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 20px;
+  }
+  .divider-line { flex: 1; height: 1px; background: rgba(92, 80, 68, 0.15); }
+  .divider-text {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8c7d66;
+  }
+
+  .btn-soft {
+    padding: 8px 18px;
+    border-radius: 9999px;
+    background: rgba(194, 128, 104, 0.1);
+    color: #a26249;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    border: 1px solid rgba(194, 128, 104, 0.25);
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .btn-soft:hover {
+    background: rgba(194, 128, 104, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    padding: 8px 16px;
+    border-radius: 9999px;
+    background: transparent;
+    color: #5c5044;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid rgba(92, 80, 68, 0.15);
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { background: rgba(92, 80, 68, 0.05); border-color: rgba(92, 80, 68, 0.3); }
+  .btn-ghost.active {
+    background: #2e2820;
+    color: #faf5ec;
+    border-color: #2e2820;
+  }
+
+  .chat-in, .chat-out {
+    padding: 16px 20px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 92%;
+    font-weight: 300;
+  }
+  .chat-in {
+    background: rgba(142, 162, 122, 0.12);
+    border: 1px solid rgba(142, 162, 122, 0.2);
+    border-bottom-left-radius: 5px;
+    color: #2e2820;
+  }
+  .chat-out {
+    background: rgba(194, 128, 104, 0.1);
+    border: 1px solid rgba(194, 128, 104, 0.2);
+    border-bottom-right-radius: 5px;
+    color: #2e2820;
+    margin-left: auto;
+  }
+
+  .bubble-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8c7d66;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .phase-col { transition: all 0.3s ease; cursor: pointer; }
+  .phase-col:hover { transform: translateY(-3px); }
+  .phase-col.focused { background: rgba(194, 128, 104, 0.1); border-color: rgba(194, 128, 104, 0.3); }
+
+  .weekday { transition: all 0.25s; cursor: pointer; }
+  .weekday:hover { background: rgba(194, 128, 104, 0.08); }
+  .weekday.selected { background: rgba(194, 128, 104, 0.15); border-color: #c28068; }
+
+  .toggle-pill {
+    display: inline-flex;
+    padding: 3px;
+    background: rgba(92, 80, 68, 0.08);
+    border-radius: 9999px;
+    border: 1px solid rgba(92, 80, 68, 0.1);
+  }
+  .toggle-pill button {
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #5c5044;
+    border-radius: 9999px;
+    transition: all 0.25s;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+  }
+  .toggle-pill button.active {
+    background: #fdfaf3;
+    color: #2e2820;
+    box-shadow: 0 2px 8px rgba(92, 80, 68, 0.1);
+  }
+
+  .leaf {
+    position: absolute;
+    opacity: 0.08;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .tone-label {
+    position: relative;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 8px;
+    transition: all 0.25s;
+  }
+  .tone-label:hover { background: rgba(92, 80, 68, 0.06); }
+
+  .mobile-nav-trigger { display: none; }
+  @media (max-width: 960px) {
+    nav#sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    nav#sidebar.open { transform: translateX(0); }
+    main#main { margin-left: 0 !important; }
+    .mobile-nav-trigger { display: flex; }
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="flex min-h-screen">
+
+<!-- =============================================================
+     SIDEBAR
+============================================================= -->
+<nav id="sidebar" class="w-72 border-r border-[rgba(92,80,68,0.08)] flex flex-col fixed h-full z-50" style="background: rgba(253, 250, 243, 0.85); backdrop-filter: blur(24px);">
+
+  <div class="p-6 border-b border-[rgba(92,80,68,0.08)]">
+    <div class="flex items-center gap-3">
+      <div class="field-ring">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center text-linen-50 font-serif text-lg font-medium animate-breathe" style="background: linear-gradient(135deg, #c28068, #a26249);">G</div>
+      </div>
+      <div>
+        <div class="font-serif text-lg font-medium text-ink-600 leading-tight">guida vieira</div>
+        <div class="text-[10px] uppercase tracking-[0.22em] text-terra-400 font-medium mt-0.5">uma companheira silenciosa</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex-1 py-5 px-3 space-y-1 overflow-y-auto">
+
+    <button onclick="showSection('field')" class="nav-item active w-full text-left px-4 py-3 rounded-lg flex items-start gap-3 text-sm" data-section="field">
+      <span class="text-base mt-0.5">✦</span>
+      <div>
+        <div class="nav-title font-medium text-ink-500">O teu campo, hoje</div>
+        <div class="text-[10.5px] text-ink-300 mt-0.5">Uma visão suave</div>
+      </div>
+    </button>
+
+    <button onclick="showSection('presence')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-start gap-3 text-sm" data-section="presence">
+      <span class="text-base mt-0.5">◉</span>
+      <div>
+        <div class="nav-title font-medium text-ink-500">O que precisa da tua mão</div>
+        <div class="text-[10.5px] text-ink-300 mt-0.5">Apenas o que é verdadeiramente teu</div>
+      </div>
+    </button>
+
+    <button onclick="showSection('inbox')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-start gap-3 text-sm" data-section="inbox">
+      <span class="text-base mt-0.5">∽</span>
+      <div>
+        <div class="nav-title font-medium text-ink-500">A caixa silenciosa</div>
+        <div class="text-[10.5px] text-ink-300 mt-0.5">Mensagens, com cuidado</div>
+      </div>
+    </button>
+
+    <button onclick="showSection('voice')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-start gap-3 text-sm" data-section="voice">
+      <span class="text-base mt-0.5">❋</span>
+      <div>
+        <div class="nav-title font-medium text-ink-500">Acolhido na tua voz</div>
+        <div class="text-[10.5px] text-ink-300 mt-0.5">Experimenta tu mesma</div>
+      </div>
+    </button>
+
+    <button onclick="showSection('journey')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-start gap-3 text-sm" data-section="journey">
+      <span class="text-base mt-0.5">⌇</span>
+      <div>
+        <div class="nav-title font-medium text-ink-500">A chegada</div>
+        <div class="text-[10.5px] text-ink-300 mt-0.5">Como cada um encontra o caminho</div>
+      </div>
+    </button>
+
+    <button onclick="showSection('studio')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-start gap-3 text-sm" data-section="studio">
+      <span class="text-base mt-0.5">◌</span>
+      <div>
+        <div class="nav-title font-medium text-ink-500">A partir da tua voz</div>
+        <div class="text-[10.5px] text-ink-300 mt-0.5">Palavras tornadas coisas suaves</div>
+      </div>
+    </button>
+
+    <button onclick="showSection('energy')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-start gap-3 text-sm" data-section="energy">
+      <span class="text-base mt-0.5">◐</span>
+      <div>
+        <div class="nav-title font-medium text-ink-500">O teu campo protegido</div>
+        <div class="text-[10.5px] text-ink-300 mt-0.5">Tempo e energia devolvidos</div>
+      </div>
+    </button>
+
+    <button onclick="showSection('agreement')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-start gap-3 text-sm" data-section="agreement">
+      <span class="text-base mt-0.5">❖</span>
+      <div>
+        <div class="nav-title font-medium text-ink-500">O acordo</div>
+        <div class="text-[10.5px] text-ink-300 mt-0.5">Onde termina, para ti</div>
+      </div>
+    </button>
+  </div>
+
+  <div class="p-4 border-t border-[rgba(92,80,68,0.08)]">
+    <div class="paper-warm rounded-2xl p-4">
+      <div class="flex items-center gap-2 mb-2">
+        <div class="w-2 h-2 rounded-full bg-sage-400 animate-soft-pulse"></div>
+        <span class="text-[9.5px] uppercase tracking-[0.18em] text-sage-500 font-semibold">Achieve Health · Newport Beach</span>
+      </div>
+      <div class="text-[11px] text-ink-400 leading-relaxed font-serif italic">
+        "Amparada, para que possas amparar."
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- =============================================================
+     MAIN
+============================================================= -->
+<main id="main" class="ml-72 flex-1 min-h-screen">
+
+<header class="sticky top-0 z-40 border-b border-[rgba(92,80,68,0.08)] px-10 py-5" style="background: rgba(250, 245, 236, 0.85); backdrop-filter: blur(20px);">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="font-serif text-2xl font-normal text-ink-600" id="sectionTitle">O teu campo, hoje</h1>
+      <p class="text-xs text-ink-300 mt-0.5 font-serif italic" id="sectionSubtitle">Uma visão suave · nada é urgente</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="paper rounded-full px-4 py-1.5 flex items-center gap-2">
+        <div class="w-1.5 h-1.5 rounded-full bg-sage-400 animate-soft-pulse"></div>
+        <span class="text-[11px] font-medium text-ink-400">O campo está sereno hoje</span>
+      </div>
+      <div class="paper rounded-full px-4 py-1.5">
+        <span class="text-[11px] font-medium text-ink-400 font-serif italic" id="currentTime">—</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="p-10 max-w-[1320px]">
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECÇÃO 1 · O TEU CAMPO, HOJE
+═══════════════════════════════════════════════════════════ -->
+<div id="section-field" class="section active">
+
+  <!-- Opening Invocation -->
+  <div class="paper-deep rounded-3xl p-8 mb-6 relative overflow-hidden">
+    <div class="leaf" style="top: -20px; right: 40px; font-size: 120px;">❋</div>
+    <div class="flex items-start gap-6 relative">
+      <div class="text-4xl mt-1 font-serif text-terra-400 animate-float">✦</div>
+      <div class="flex-1">
+        <div class="text-[11px] uppercase tracking-[0.18em] text-terra-400 font-semibold mb-2">Bom dia, Guida</div>
+        <h3 class="font-serif text-3xl font-light text-ink-600 mb-3 leading-tight">Três pessoas estão a pedir pela <em class="text-dusk-400">tua mão</em>.<br>Tudo o resto já está a ser amparado.</h3>
+        <p class="text-[14.5px] text-ink-400 leading-relaxed max-w-2xl font-light">Onze conversas avançaram esta noite sem ti. Duas esperam com calma. Nenhuma espera de uma forma que te custe.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Today's Feeling vs Usual -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Antes disto, uma terça habitual era assim</div><div class="divider-line"></div></div>
+  <div class="grid grid-cols-4 gap-4 mb-8">
+    <div class="kpi-card paper rounded-2xl p-5 animate-fade-in">
+      <div class="text-[10px] uppercase tracking-[0.14em] text-dusk-300 font-medium mb-1">Mensagens à espera</div>
+      <div class="font-serif text-3xl text-dusk-400">47</div>
+      <div class="text-[11px] text-dusk-300 mt-1 font-serif italic">cada uma um pequeno pedido</div>
+    </div>
+    <div class="kpi-card paper rounded-2xl p-5 animate-fade-in stagger-1">
+      <div class="text-[10px] uppercase tracking-[0.14em] text-dusk-300 font-medium mb-1">Horas na caixa de entrada</div>
+      <div class="font-serif text-3xl text-dusk-400">3–4<span class="text-sm text-dusk-300 ml-1 font-serif italic">hrs / dia</span></div>
+      <div class="text-[11px] text-dusk-300 mt-1 font-serif italic">fora do estado de cura</div>
+    </div>
+    <div class="kpi-card paper rounded-2xl p-5 animate-fade-in stagger-2">
+      <div class="text-[10px] uppercase tracking-[0.14em] text-dusk-300 font-medium mb-1">A explicar</div>
+      <div class="font-serif text-3xl text-dusk-400">a mesma</div>
+      <div class="text-[11px] text-dusk-300 mt-1 font-serif italic">pergunta, vezes sem conta</div>
+    </div>
+    <div class="kpi-card paper rounded-2xl p-5 animate-fade-in stagger-3">
+      <div class="text-[10px] uppercase tracking-[0.14em] text-dusk-300 font-medium mb-1">A culpa silenciosa</div>
+      <div class="font-serif text-3xl text-dusk-400">por abrir</div>
+      <div class="text-[11px] text-dusk-300 mt-1 font-serif italic">respostas que não aconteceram</div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">E agora, com uma companheira</div><div class="divider-line"></div></div>
+  <div class="grid grid-cols-4 gap-4 mb-10">
+    <div class="kpi-card paper rounded-2xl p-5 border border-sage-300/50" style="background: linear-gradient(135deg, rgba(156,176,125,0.08), rgba(255,252,244,0.6));">
+      <div class="text-[10px] uppercase tracking-[0.14em] text-sage-500 font-medium mb-1">Mensagens à espera</div>
+      <div class="font-serif text-3xl text-sage-500">3</div>
+      <div class="text-[11px] text-sage-500 mt-1 font-serif italic">apenas as que precisam de ti</div>
+    </div>
+    <div class="kpi-card paper rounded-2xl p-5 border border-sage-300/50" style="background: linear-gradient(135deg, rgba(156,176,125,0.08), rgba(255,252,244,0.6));">
+      <div class="text-[10px] uppercase tracking-[0.14em] text-sage-500 font-medium mb-1">Horas devolvidas</div>
+      <div class="font-serif text-3xl text-sage-500">6,2<span class="text-sm text-sage-500 ml-1 font-serif italic">hrs / sem.</span></div>
+      <div class="text-[11px] text-sage-500 mt-1 font-serif italic">de volta ao teu campo</div>
+    </div>
+    <div class="kpi-card paper rounded-2xl p-5 border border-sage-300/50" style="background: linear-gradient(135deg, rgba(156,176,125,0.08), rgba(255,252,244,0.6));">
+      <div class="text-[10px] uppercase tracking-[0.14em] text-sage-500 font-medium mb-1">Acolhidas na tua voz</div>
+      <div class="font-serif text-3xl text-sage-500">37</div>
+      <div class="text-[11px] text-sage-500 mt-1 font-serif italic">primeiras perguntas, bem respondidas</div>
+    </div>
+    <div class="kpi-card paper rounded-2xl p-5 border border-sage-300/50" style="background: linear-gradient(135deg, rgba(156,176,125,0.08), rgba(255,252,244,0.6));">
+      <div class="text-[10px] uppercase tracking-[0.14em] text-sage-500 font-medium mb-1">Automatizado sobre dor</div>
+      <div class="font-serif text-3xl text-sage-500">0</div>
+      <div class="text-[11px] text-sage-500 mt-1 font-serif italic">nunca. nem uma vez.</div>
+    </div>
+  </div>
+
+  <!-- Who she is + Who comes to her -->
+  <div class="grid grid-cols-12 gap-5">
+
+    <div class="col-span-7 paper rounded-3xl p-7">
+      <div class="flex items-baseline justify-between mb-5">
+        <div>
+          <h3 class="font-serif text-xl font-normal text-ink-600">Quem chega até ti</h3>
+          <p class="text-[12px] text-ink-300 mt-0.5 font-serif italic">a forma das pessoas que batem à tua porta</p>
+        </div>
+        <div class="text-[10px] uppercase tracking-[0.16em] text-terra-400 font-medium">Últimos 90 dias</div>
+      </div>
+      <div class="relative" style="height: 280px;">
+        <canvas id="clientChart"></canvas>
+      </div>
+      <div class="mt-5 grid grid-cols-3 gap-3 text-[11px]">
+        <div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-terra-400"></div><span class="text-ink-400 font-medium">Libertação de trauma</span></div>
+        <div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-sage-400"></div><span class="text-ink-400 font-medium">Em busca de reconexão</span></div>
+        <div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-amber-300"></div><span class="text-ink-400 font-medium">Mulheres que sobreviveram à violência</span></div>
+      </div>
+    </div>
+
+    <div class="col-span-5 space-y-4">
+
+      <div class="paper rounded-3xl p-6 cursor-pointer hover:border-terra-300/50 transition-all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-serif text-[15px] text-ink-600 font-medium">Sobreviventes de violência</span>
+          <span class="font-serif text-xl text-terra-400 font-medium">42%</span>
+        </div>
+        <div class="h-1 bg-linen-300 rounded-full overflow-hidden mb-3"><div class="h-full bg-terra-400 rounded-full" style="width:42%;"></div></div>
+        <div class="text-[11.5px] text-ink-400 leading-relaxed font-light">Já passaram por terapeutas. Já foram silenciadas. Chegam a carregar o que não foi recebido. <em class="text-dusk-400">A tua investigação conhece-as; o teu campo acolhe-as.</em></div>
+      </div>
+
+      <div class="paper rounded-3xl p-6 cursor-pointer hover:border-sage-300/50 transition-all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-serif text-[15px] text-ink-600 font-medium">À procura de reconexão</span>
+          <span class="font-serif text-xl text-sage-500 font-medium">33%</span>
+        </div>
+        <div class="h-1 bg-linen-300 rounded-full overflow-hidden mb-3"><div class="h-full bg-sage-400 rounded-full" style="width:33%;"></div></div>
+        <div class="text-[11.5px] text-ink-400 leading-relaxed font-light">Atraídos pelo trabalho do Dr. Pearl ou pela tua linhagem amazónica. Querem a experiência, não a explicação. <em class="text-dusk-400">São curiosos, abertos, e prontos.</em></div>
+      </div>
+
+      <div class="paper rounded-3xl p-6 cursor-pointer hover:border-amber-300/50 transition-all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-serif text-[15px] text-ink-600 font-medium">A regressar, a integrar</span>
+          <span class="font-serif text-xl text-amber-400 font-medium">25%</span>
+        </div>
+        <div class="h-1 bg-linen-300 rounded-full overflow-hidden mb-3"><div class="h-full bg-amber-300 rounded-full" style="width:25%;"></div></div>
+        <div class="text-[11.5px] text-ink-400 leading-relaxed font-light">Depois de uma sessão, precisam de seguimentos suaves e de enraizamento. <em class="text-dusk-400">Uma companheira pode estar presente onde o teu corpo não pode estar disponível.</em></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Why this matters - story card -->
+  <div class="paper-deep rounded-3xl p-8 mt-6 relative overflow-hidden">
+    <div class="leaf" style="bottom: -30px; left: 20px; font-size: 100px; color: #8ea27a;">❋</div>
+    <div class="relative flex items-start gap-6">
+      <div class="font-serif text-5xl text-terra-300 leading-none">"</div>
+      <div class="flex-1">
+        <p class="font-serif text-lg text-ink-500 leading-relaxed italic mb-3 font-light">Receber a dor é um ato sagrado. Exige uma alma.<br>E a tua alma é a única que pode fazer o trabalho que tu fazes.</p>
+        <p class="text-[13px] text-ink-400 leading-relaxed font-light">Este painel existe para proteger essa alma — para manter a caixa de entrada, a logística, e as explicações repetidas a uma distância respeitosa, para que quando estenderes a mão a alguém, seja com <em class="text-dusk-400">o teu campo inteiro, intacto.</em></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECÇÃO 2 · O QUE PRECISA DA TUA MÃO
+═══════════════════════════════════════════════════════════ -->
+<div id="section-presence" class="section">
+
+  <div class="paper-deep rounded-3xl p-8 mb-6 relative overflow-hidden">
+    <div class="flex items-start gap-6">
+      <div class="text-4xl mt-1 font-serif text-terra-400 animate-float">◉</div>
+      <div>
+        <h3 class="font-serif text-2xl font-light text-ink-600 mb-2 leading-tight">Apenas <em class="text-dusk-400">três presenças</em> pedem a tua mão hoje.</h3>
+        <p class="text-[14px] text-ink-400 leading-relaxed max-w-2xl font-light">Não quarenta e sete. Três. Cada uma está aqui porque é a tua voz, o teu campo, a tua presença que procuram verdadeiramente. Tudo o resto já está a ser recebido.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 gap-5">
+
+    <!-- CARD 1 -->
+    <div class="paper rounded-3xl p-6 relative overflow-hidden hover:shadow-xl hover:shadow-[rgba(194,128,104,0.08)] transition-all animate-fade-in">
+      <div class="absolute top-0 left-0 w-1 h-full bg-terra-400"></div>
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <div class="font-serif text-xl text-ink-600 font-medium">Amélie R.</div>
+          <div class="text-[12px] text-ink-300 font-serif italic mt-0.5">a regressar · integração da segunda sessão</div>
+        </div>
+        <span class="tag bg-terra-400/12 text-terra-500">Integração</span>
+      </div>
+
+      <div class="rounded-2xl p-4 mb-4" style="background: rgba(142,162,122,0.08);">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] text-terra-500 font-serif font-medium" style="background: rgba(194,128,104,0.15);">A</div>
+          <span class="text-[11px] text-ink-300 font-serif italic">nota de voz · 2 min · esta manhã</span>
+        </div>
+        <p class="text-[13px] text-ink-500 leading-relaxed font-light italic">"…um sonho veio à tona três noites depois da reconexão. Não me sinto mal. Sinto que algo está a mover-se. Não sei como dizer. Conseguias ouvir?"</p>
+      </div>
+
+      <div class="text-[11px] text-ink-300 mb-4 font-light leading-relaxed">Ela não está em sofrimento. Não está a pedir uma resposta rápida. Está a pedir para ser <em class="text-dusk-400">ouvida por ti</em> — a única que compreende o que acabou de se mover dentro dela.</div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-[rgba(92,80,68,0.08)]">
+        <span class="text-[11px] text-ink-300 font-serif italic">sem urgência · amparada com cuidado</span>
+        <button class="text-[12px] font-medium text-terra-500 hover:text-terra-600 transition-colors">Ouvir →</button>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="paper rounded-3xl p-6 relative overflow-hidden hover:shadow-xl hover:shadow-[rgba(194,128,104,0.08)] transition-all animate-fade-in stagger-1">
+      <div class="absolute top-0 left-0 w-1 h-full bg-sage-400"></div>
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <div class="font-serif text-xl text-ink-600 font-medium">Isadora M.</div>
+          <div class="text-[12px] text-ink-300 font-serif italic mt-0.5">primeiro contacto · pronta para marcar</div>
+        </div>
+        <span class="tag bg-sage-400/12 text-sage-500">Consulta profunda ✓</span>
+      </div>
+
+      <div class="rounded-2xl p-4 mb-4" style="background: rgba(142,162,122,0.08);">
+        <div class="text-[11px] text-sage-500 uppercase tracking-wider mb-2 font-medium">mapa vibracional dela</div>
+        <ul class="space-y-1.5 text-[13px] text-ink-500 font-light">
+          <li>· 2 anos em terapia clínica</li>
+          <li>· sobrevivente de violência prolongada</li>
+          <li>· não pergunta se funciona</li>
+          <li>· pergunta se <em class="text-dusk-400">és tu</em> a pessoa certa</li>
+        </ul>
+      </div>
+
+      <div class="text-[11px] text-ink-300 mb-4 font-light leading-relaxed">Ela já atravessou as perguntas silenciosas de preparação. Não precisa de explicação. Precisa do <em class="text-dusk-400">teu acolhimento em tom</em>.</div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-[rgba(92,80,68,0.08)]">
+        <span class="text-[11px] text-ink-300 font-serif italic">3 min de leitura · mapa pronto</span>
+        <button class="text-[12px] font-medium text-sage-500 hover:text-sage-600 transition-colors">Abrir o mapa dela →</button>
+      </div>
+    </div>
+
+    <!-- CARD 3 - PAUSED -->
+    <div class="paper rounded-3xl p-6 relative overflow-hidden hover:shadow-xl hover:shadow-[rgba(194,128,104,0.08)] transition-all animate-fade-in stagger-2" style="background: linear-gradient(135deg, rgba(187,163,160,0.08), rgba(255,252,244,0.7));">
+      <div class="absolute top-0 left-0 w-1 h-full bg-dusk-400"></div>
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <div class="font-serif text-xl text-ink-600 font-medium">Thomas L.</div>
+          <div class="text-[12px] text-ink-300 font-serif italic mt-0.5">uma mensagem delicada · 18:14 ontem</div>
+        </div>
+        <span class="tag bg-dusk-400/15 text-dusk-500">Em pausa, para ti</span>
+      </div>
+
+      <div class="rounded-2xl p-4 mb-4" style="background: rgba(187,163,160,0.1); border: 1px dashed rgba(122,98,98,0.2);">
+        <div class="flex items-center gap-2 mb-2">
+          <svg class="w-3.5 h-3.5 text-dusk-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span class="text-[11px] text-dusk-500 uppercase tracking-wider font-medium">automação recuou</span>
+        </div>
+        <p class="text-[13px] text-ink-500 leading-relaxed font-light italic">"…já não sei quanto mais consigo carregar isto…"</p>
+      </div>
+
+      <div class="text-[11px] text-ink-300 mb-4 font-light leading-relaxed">As palavras que usou pediram ao sistema para parar e esperar. Nada lhe foi dito ainda. <em class="text-dusk-400">Está amparado. Precisa apenas da tua voz.</em></div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-[rgba(92,80,68,0.08)]">
+        <span class="text-[11px] text-ink-300 font-serif italic">só a tua mão · sem resposta automática</span>
+        <button class="text-[12px] font-medium text-dusk-500 hover:text-dusk-600 transition-colors">Responde tu →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week view -->
+  <div class="paper rounded-3xl p-7 mt-6">
+    <div class="flex items-center justify-between mb-5">
+      <div>
+        <h3 class="font-serif text-lg text-ink-600 font-normal">A tua semana, num olhar</h3>
+        <p class="text-[12px] text-ink-300 font-serif italic mt-0.5">clica num dia para ver o que será amparado por ti</p>
+      </div>
+      <div class="toggle-pill">
+        <button class="active">Esta semana</button>
+        <button>Semana passada</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-7 gap-3">
+      <div class="weekday paper-warm rounded-2xl p-4 border-2 border-transparent" onclick="selectDay(this)">
+        <div class="text-[10px] uppercase tracking-wider text-ink-300 font-medium">Seg</div>
+        <div class="font-serif text-2xl text-ink-500 font-light mt-1">21</div>
+        <div class="text-[10px] text-sage-500 mt-2 font-medium">3 sessões</div>
+        <div class="text-[9.5px] text-ink-300 font-serif italic mt-1">2 amparadas por ti</div>
+      </div>
+      <div class="weekday paper-warm rounded-2xl p-4 border-2 border-transparent selected" onclick="selectDay(this)" style="background: rgba(194,128,104,0.08);">
+        <div class="text-[10px] uppercase tracking-wider text-terra-400 font-medium">Ter · hoje</div>
+        <div class="font-serif text-2xl text-terra-500 font-light mt-1">22</div>
+        <div class="text-[10px] text-terra-500 mt-2 font-medium">3 para ti</div>
+        <div class="text-[9.5px] text-ink-300 font-serif italic mt-1">14 amparadas com calma</div>
+      </div>
+      <div class="weekday paper-warm rounded-2xl p-4 border-2 border-transparent" onclick="selectDay(this)">
+        <div class="text-[10px] uppercase tracking-wider text-ink-300 font-medium">Qua</div>
+        <div class="font-serif text-2xl text-ink-500 font-light mt-1">23</div>
+        <div class="text-[10px] text-sage-500 mt-2 font-medium">2 sessões</div>
+        <div class="text-[9.5px] text-ink-300 font-serif italic mt-1">tarde livre</div>
+      </div>
+      <div class="weekday paper-warm rounded-2xl p-4 border-2 border-transparent" onclick="selectDay(this)">
+        <div class="text-[10px] uppercase tracking-wider text-ink-300 font-medium">Qui</div>
+        <div class="font-serif text-2xl text-ink-500 font-light mt-1">24</div>
+        <div class="text-[10px] text-sage-500 mt-2 font-medium">1 integração</div>
+        <div class="text-[9.5px] text-ink-300 font-serif italic mt-1">com a Amélie</div>
+      </div>
+      <div class="weekday paper-warm rounded-2xl p-4 border-2 border-transparent" onclick="selectDay(this)">
+        <div class="text-[10px] uppercase tracking-wider text-ink-300 font-medium">Sex</div>
+        <div class="font-serif text-2xl text-ink-500 font-light mt-1">25</div>
+        <div class="text-[10px] text-amber-400 mt-2 font-medium">horas de escrita</div>
+        <div class="text-[9.5px] text-ink-300 font-serif italic mt-1">protegidas</div>
+      </div>
+      <div class="weekday paper-warm rounded-2xl p-4 border-2 border-transparent" onclick="selectDay(this)">
+        <div class="text-[10px] uppercase tracking-wider text-ink-300 font-medium">Sáb</div>
+        <div class="font-serif text-2xl text-ink-500 font-light mt-1">26</div>
+        <div class="text-[10px] text-sage-500 mt-2 font-medium">livre</div>
+        <div class="text-[9.5px] text-ink-300 font-serif italic mt-1">sem agenda</div>
+      </div>
+      <div class="weekday paper-warm rounded-2xl p-4 border-2 border-transparent" onclick="selectDay(this)">
+        <div class="text-[10px] uppercase tracking-wider text-ink-300 font-medium">Dom</div>
+        <div class="font-serif text-2xl text-ink-500 font-light mt-1">27</div>
+        <div class="text-[10px] text-dusk-400 mt-2 font-medium">fechado</div>
+        <div class="text-[9.5px] text-ink-300 font-serif italic mt-1">descanso honrado</div>
+      </div>
+    </div>
+
+    <div id="daydetail" class="mt-5 paper-warm rounded-2xl p-5 text-[13px] text-ink-400 font-light leading-relaxed">
+      <div class="text-[11px] uppercase tracking-wider text-terra-400 font-medium mb-2">Terça · hoje</div>
+      Três pessoas precisam da tua mão — Amélie, Isadora e Thomas. Catorze outras conversas estão a ser suavemente amparadas na tua voz. A tua tarde permanece livre entre as 14:30 e as 17:00. <em class="text-dusk-400">Ninguém está a ser apressado. Ninguém está a ser ignorado.</em>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECÇÃO 3 · A CAIXA SILENCIOSA
+═══════════════════════════════════════════════════════════ -->
+<div id="section-inbox" class="section">
+
+  <div class="paper-deep rounded-3xl p-8 mb-6">
+    <div class="flex items-start gap-6">
+      <div class="text-4xl mt-1 font-serif text-terra-400 animate-float">∽</div>
+      <div>
+        <h3 class="font-serif text-2xl font-light text-ink-600 mb-2 leading-tight">Cada mensagem chega <em class="text-dusk-400">às mãos certas.</em></h3>
+        <p class="text-[14px] text-ink-400 leading-relaxed max-w-2xl font-light">Algumas perguntas podem ser recebidas com cuidado na tua voz. Algumas conversas precisam de ficar em espera aberta para ti. Outras — as mais ternas, as mais delicadas, as primeiras partilhas — nunca são respondidas por nada que não sejas tu. A caixa sabe a diferença.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status / stats -->
+  <div class="paper rounded-2xl px-6 py-4 mb-5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="flex gap-1">
+        <div class="w-2 h-2 rounded-full bg-sage-400 animate-soft-pulse"></div>
+        <div class="w-2 h-2 rounded-full bg-sage-400 animate-soft-pulse" style="animation-delay: 0.3s"></div>
+        <div class="w-2 h-2 rounded-full bg-sage-400 animate-soft-pulse" style="animation-delay: 0.6s"></div>
+      </div>
+      <span class="text-sm text-ink-500 font-medium">A escutar Instagram · Email · O teu website</span>
+    </div>
+    <div class="flex items-center gap-6">
+      <div class="text-[12px]"><span class="font-serif text-terra-400 text-lg">38</span><span class="text-ink-400 ml-1">mensagens recebidas hoje</span></div>
+      <div class="text-[12px]"><span class="font-serif text-sage-500 text-lg">97%</span><span class="text-ink-400 ml-1">no teu tom</span></div>
+      <div class="text-[12px]"><span class="font-serif text-dusk-400 text-lg">2</span><span class="text-ink-400 ml-1">em pausa, para a tua mão</span></div>
+    </div>
+  </div>
+
+  <!-- Three lane header -->
+  <div class="grid grid-cols-3 gap-4 mb-4">
+    <div class="paper rounded-2xl p-4 border-t-2 border-sage-400">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.12em] text-sage-500 font-semibold">Acolhidas na tua voz</div>
+          <div class="text-[11.5px] text-ink-300 mt-1 font-serif italic">perguntas já bem respondidas</div>
+        </div>
+        <div class="font-serif text-3xl font-light text-sage-500">27</div>
+      </div>
+    </div>
+    <div class="paper rounded-2xl p-4 border-t-2 border-terra-400">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.12em] text-terra-400 font-semibold">À espera da tua presença</div>
+          <div class="text-[11.5px] text-ink-300 mt-1 font-serif italic">ternas, importantes, e tuas</div>
+        </div>
+        <div class="font-serif text-3xl font-light text-terra-400">9</div>
+      </div>
+    </div>
+    <div class="paper rounded-2xl p-4 border-t-2 border-dusk-400">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.12em] text-dusk-500 font-semibold">Automação em pausa</div>
+          <div class="text-[11.5px] text-ink-300 mt-1 font-serif italic">só a mão humana, sempre</div>
+        </div>
+        <div class="font-serif text-3xl font-light text-dusk-400">2</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="flex items-center gap-2 mb-5">
+    <span class="text-[11px] text-ink-300 font-serif italic mr-2">A mostrar</span>
+    <button class="btn-ghost active" onclick="filterInbox('all', this)">Tudo</button>
+    <button class="btn-ghost" onclick="filterInbox('held', this)">Acolhidas na tua voz</button>
+    <button class="btn-ghost" onclick="filterInbox('presence', this)">Precisa da tua presença</button>
+    <button class="btn-ghost" onclick="filterInbox('paused', this)">Em pausa, para ti</button>
+  </div>
+
+  <!-- INBOX ROWS -->
+  <div class="paper rounded-3xl overflow-hidden">
+
+    <div class="px-6 py-3 border-b border-[rgba(92,80,68,0.08)] grid grid-cols-12 text-[10px] uppercase tracking-[0.14em] text-ink-300 font-semibold" style="background: rgba(250,241,228,0.5);">
+      <div class="col-span-1">De</div>
+      <div class="col-span-4">O que pediram</div>
+      <div class="col-span-2">Como foi lida</div>
+      <div class="col-span-2">O que aconteceu</div>
+      <div class="col-span-2">Verificação de tom</div>
+      <div class="col-span-1 text-right">Quando</div>
+    </div>
+
+    <div id="inboxRows" class="divide-y divide-[rgba(92,80,68,0.06)]"></div>
+
+  </div>
+
+  <!-- Expanded message preview -->
+  <div class="grid grid-cols-2 gap-5 mt-6">
+
+    <div class="paper rounded-3xl p-6">
+      <div class="text-[10px] uppercase tracking-[0.14em] text-sage-500 font-semibold mb-3">Exemplo · acolhida na tua voz</div>
+      <div class="space-y-3 mb-4">
+        <div class="chat-in message-bubble">
+          <span class="bubble-label">Nora · 23:42</span>
+          Posso perguntar… o que é a cura reconectiva? Ando em terapia há anos e sinto que continuo a explicar o meu trauma sem que ele se mova verdadeiramente. Não sei se isto é para mim.
+        </div>
+        <div class="chat-out message-bubble">
+          <span class="bubble-label">Acolhida na tua voz · 27 segundos depois</span>
+          Olá, Nora — obrigada por escreveres, e por escreveres com tanta honestidade. A Cura Reconectiva não é propriamente uma técnica como a terapia. Está mais perto de um <em>regresso</em> — um encontro com um espectro de frequências que o corpo já reconhece. Nada é acrescentado. Algo é recordado.<br><br>Não precisas de explicar o teu trauma outra vez para começar. Não precisas de ter as palavras certas para o que tem vivido em ti. O campo não pede provas.<br><br>Vou avisar a Guida que escreveste — ela lê as mensagens ela própria. Se quiseres, há uma pequena reflexão silenciosa que ela oferece a quem está a ponderar. Sem pressão.
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-[rgba(92,80,68,0.08)] text-[11px]">
+        <span class="text-sage-500 font-serif italic">ela respondeu "sim, gostava" · consulta profunda iniciada</span>
+        <span class="text-ink-300">podes ainda editar</span>
+      </div>
+    </div>
+
+    <div class="paper rounded-3xl p-6" style="background: linear-gradient(135deg, rgba(187,163,160,0.06), rgba(255,252,244,0.7));">
+      <div class="text-[10px] uppercase tracking-[0.14em] text-dusk-500 font-semibold mb-3">Exemplo · automação em pausa</div>
+      <div class="space-y-3 mb-4">
+        <div class="chat-in message-bubble">
+          <span class="bubble-label">Thomas · 18:14</span>
+          Guida, não sei se vais ler isto. Estou numa lista de espera para terapia há 8 meses. Já não sei quanto mais consigo carregar isto. Encontrei a tua página por alguém em quem confio. Só precisava de dizer isto.
+        </div>
+        <div class="rounded-2xl p-5" style="background: rgba(187,163,160,0.12); border: 1px dashed rgba(122,98,98,0.25);">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-2 h-2 rounded-full bg-dusk-400 animate-soft-pulse"></div>
+            <span class="text-[11px] uppercase tracking-wider text-dusk-500 font-semibold">o sistema recuou</span>
+          </div>
+          <p class="text-[13px] text-ink-500 leading-relaxed font-serif italic font-light">Nenhuma resposta automática foi enviada. As palavras que ele usou — "quanto mais consigo carregar isto" — são demasiado ternas para qualquer coisa que não seja a tua voz. Foste notificada às 18:16. Ele está amparado, em silêncio, até tu chegares.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-[rgba(92,80,68,0.08)] text-[11px]">
+        <span class="text-dusk-500 font-serif italic">à espera da tua mão · sem relógio a pressionar</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECÇÃO 4 · ACOLHIDO NA TUA VOZ (Demo Interativa)
+═══════════════════════════════════════════════════════════ -->
+<div id="section-voice" class="section">
+
+  <div class="paper-deep rounded-3xl p-8 mb-6">
+    <div class="flex items-start gap-6">
+      <div class="text-4xl mt-1 font-serif text-terra-400 animate-float">❋</div>
+      <div>
+        <h3 class="font-serif text-2xl font-light text-ink-600 mb-2 leading-tight">Escreve uma pergunta que alguém te poderia fazer.</h3>
+        <p class="text-[14px] text-ink-400 leading-relaxed max-w-2xl font-light">Vê como uma companheira a acolheria na tua voz — não um modelo, não algo corporativo. Poética onde tu és poética. Enraizada onde tu és enraizada. Podes sempre mudar o tom.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-12 gap-5">
+
+    <!-- LEFT: Input & tone -->
+    <div class="col-span-7 paper rounded-3xl p-7">
+
+      <div class="text-[11px] uppercase tracking-[0.14em] text-ink-300 font-semibold mb-3">Uma pergunta chega</div>
+
+      <div class="mb-5">
+        <textarea id="voiceInput" rows="4" class="w-full p-4 rounded-2xl border border-[rgba(92,80,68,0.15)] bg-linen-50/50 text-[14px] text-ink-500 font-light leading-relaxed focus:outline-none focus:border-terra-300 resize-none" placeholder="O que é a cura reconectiva e em que é diferente do Reiki?">O que é a cura reconectiva e em que é diferente do Reiki?</textarea>
+      </div>
+
+      <!-- Suggestions -->
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button class="btn-soft" onclick="setPrompt('Posso marcar uma sessão se nunca tive contacto com trabalho energético?')">Nunca fiz trabalho energético</button>
+        <button class="btn-soft" onclick="setPrompt('Não sei se estou pronta. Continuo a ler a tua página e a não clicar.')">Não sei se estou pronta</button>
+        <button class="btn-soft" onclick="setPrompt('Como é que isto ajuda com o trauma? Já tentei muita coisa.')">Pergunta sobre trauma</button>
+        <button class="btn-soft" onclick="setPrompt('Trabalhas com sobreviventes de violência doméstica?')">Sobrevivente de violência</button>
+      </div>
+
+      <!-- Tone Control -->
+      <div class="mb-6 p-5 paper-warm rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[11px] uppercase tracking-[0.14em] text-ink-300 font-semibold">Como deve ela falar hoje?</span>
+          <span id="toneReadout" class="text-[12px] font-serif italic text-terra-400">poética e enraizada</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-[11px] text-ink-300 font-serif italic">enraizada</span>
+          <input type="range" id="toneSlider" min="0" max="100" value="55" class="slider-track flex-1" style="--val: 55%;" oninput="updateTone(this)">
+          <span class="text-[11px] text-ink-300 font-serif italic">poética</span>
+        </div>
+      </div>
+
+      <!-- Length control -->
+      <div class="flex items-center justify-between gap-4">
+        <div class="toggle-pill">
+          <button class="active" onclick="setLength('short', this)">Algumas frases</button>
+          <button onclick="setLength('medium', this)">Um parágrafo amparado</button>
+          <button onclick="setLength('long', this)">Uma carta inteira, quente</button>
+        </div>
+        <button class="btn-soft" style="background: #c28068; color: #fdfaf3;" onclick="generateResponse()">Acolher com cuidado →</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: Output -->
+    <div class="col-span-5 paper rounded-3xl p-7" style="background: linear-gradient(155deg, rgba(194,128,104,0.06), rgba(255,252,244,0.7));">
+
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.14em] text-terra-400 font-semibold">Acolhido na tua voz</div>
+          <div class="text-[11px] text-ink-300 font-serif italic mt-1">como tu mesma escreverias</div>
+        </div>
+        <div id="voiceStatus" class="flex items-center gap-1.5">
+          <div class="w-1.5 h-1.5 rounded-full bg-sage-400 animate-soft-pulse"></div>
+          <span class="text-[10px] text-ink-400 font-medium">Pronta</span>
+        </div>
+      </div>
+
+      <div id="voiceOutput" class="text-[14px] text-ink-500 leading-[1.75] font-light font-serif italic min-h-[280px]">
+        <p>"Querida — o que perguntas é terno, e merece uma resposta verdadeira.</p>
+        <br>
+        <p>A Cura Reconectiva não é uma técnica como o Reiki. Não há imposição de mãos num padrão específico, nem símbolos para memorizar, nem sintonização para receber. Está mais perto de uma <em class="text-dusk-400">recordação</em>. Um encontro com um espectro de frequências — energia, luz, informação — que o corpo sempre soube reconhecer.</p>
+        <br>
+        <p>O Reiki trabalha com a energia vital que carregamos. A Cura Reconectiva trabalha com o que vem <em class="text-dusk-400">antes</em> disso — o campo mais amplo com o qual o corpo já está em conversa. Nada é acrescentado. Algo é devolvido.</p>
+        <br>
+        <p>Seguro este trabalho com leveza, porque é o próprio campo que ampara. Eu não te faço nada. Sento-me com o que já está a tentar regressar a casa."</p>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-[rgba(92,80,68,0.08)] flex items-center justify-between">
+        <div class="text-[11px] text-ink-300 font-serif italic">✓ 147 palavras · no léxico dela · sem promessas excessivas</div>
+        <div class="flex gap-2">
+          <button class="btn-ghost" style="font-size: 11px; padding: 4px 10px;">Regenerar</button>
+          <button class="btn-ghost" style="font-size: 11px; padding: 4px 10px;">Copiar</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Checkmark of what the AI is NOT doing -->
+  <div class="paper rounded-3xl p-7 mt-6">
+    <div class="text-[11px] uppercase tracking-[0.14em] text-sage-500 font-semibold mb-4">A companheira também tem cuidado para</div>
+    <div class="grid grid-cols-4 gap-4">
+      <div class="paper-warm rounded-2xl p-4">
+        <div class="flex items-start gap-3">
+          <div class="text-sage-500 mt-0.5">✓</div>
+          <div>
+            <div class="text-[12.5px] font-medium text-ink-500 mb-1">Não fazer afirmações</div>
+            <div class="text-[11px] text-ink-300 leading-relaxed font-light">sobre o estado vibracional ou prontidão de alguém — isso cabe-te a ti ler.</div>
+          </div>
+        </div>
+      </div>
+      <div class="paper-warm rounded-2xl p-4">
+        <div class="flex items-start gap-3">
+          <div class="text-sage-500 mt-0.5">✓</div>
+          <div>
+            <div class="text-[12.5px] font-medium text-ink-500 mb-1">Não prometer demais</div>
+            <div class="text-[11px] text-ink-300 leading-relaxed font-light">nada de "isto vai curar-te" — apenas convite, como tu falas.</div>
+          </div>
+        </div>
+      </div>
+      <div class="paper-warm rounded-2xl p-4">
+        <div class="flex items-start gap-3">
+          <div class="text-sage-500 mt-0.5">✓</div>
+          <div>
+            <div class="text-[12.5px] font-medium text-ink-500 mb-1">Não vender</div>
+            <div class="text-[11px] text-ink-300 leading-relaxed font-light">"gostarias de explorar…" nunca "marca já". a suavidade é a substância.</div>
+          </div>
+        </div>
+      </div>
+      <div class="paper-warm rounded-2xl p-4">
+        <div class="flex items-start gap-3">
+          <div class="text-sage-500 mt-0.5">✓</div>
+          <div>
+            <div class="text-[12.5px] font-medium text-ink-500 mb-1">Não receber dor</div>
+            <div class="text-[11px] text-ink-300 leading-relaxed font-light">primeiras partilhas de trauma esperam sempre pela tua voz — nunca automatizadas.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECÇÃO 5 · A CHEGADA (Caminho de cada um)
+═══════════════════════════════════════════════════════════ -->
+<div id="section-journey" class="section">
+
+  <div class="paper-deep rounded-3xl p-8 mb-6">
+    <div class="flex items-start gap-6">
+      <div class="text-4xl mt-1 font-serif text-terra-400 animate-float">⌇</div>
+      <div>
+        <h3 class="font-serif text-2xl font-light text-ink-600 mb-2 leading-tight">As pessoas chegam ao seu próprio ritmo. <em class="text-dusk-400">Nada é empurrado.</em></h3>
+        <p class="text-[14px] text-ink-400 leading-relaxed max-w-2xl font-light">Alguns estão a ler. Alguns estão a escrever. Alguns estão simplesmente a sentar-se com o que sentiram quando te encontraram pela primeira vez. Esta é a forma da sua prontidão — não um funil de vendas, mas um caminho que percorrem quando estão prontos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-12 gap-4 mb-6">
+    <div class="col-span-3 paper rounded-2xl p-5 text-center">
+      <div class="font-serif text-3xl font-light text-terra-400">14</div>
+      <div class="text-[11px] text-ink-300 mt-1 uppercase tracking-wider font-medium">em preparação silenciosa</div>
+    </div>
+    <div class="col-span-3 paper rounded-2xl p-5 text-center">
+      <div class="font-serif text-3xl font-light text-sage-500">6,2<span class="text-base text-ink-300 ml-1 font-serif italic">hrs</span></div>
+      <div class="text-[11px] text-ink-300 mt-1 uppercase tracking-wider font-medium">devolvidas a ti esta semana</div>
+    </div>
+    <div class="col-span-3 paper rounded-2xl p-5 text-center">
+      <div class="font-serif text-3xl font-light text-amber-400">3×</div>
+      <div class="text-[11px] text-ink-300 mt-1 uppercase tracking-wider font-medium">conversas mais profundas</div>
+    </div>
+    <div class="col-span-3 paper rounded-2xl p-5 text-center">
+      <div class="font-serif text-3xl font-light text-dusk-400">0</div>
+      <div class="text-[11px] text-ink-300 mt-1 uppercase tracking-wider font-medium">apressados a marcar</div>
+    </div>
+  </div>
+
+  <!-- PHASES -->
+  <div class="paper rounded-3xl p-7">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h3 class="font-serif text-xl text-ink-600 font-normal">As cinco fases da chegada</h3>
+        <p class="text-[12px] text-ink-300 font-serif italic mt-0.5">passa o rato por qualquer fase para veres quem lá está, e o que acontece</p>
+      </div>
+    </div>
+
+    <!-- Connecting line -->
+    <div class="relative grid grid-cols-5 gap-3 mb-6">
+      <div class="absolute top-10 left-[10%] right-[10%] h-px bg-gradient-to-r from-terra-200 via-terra-300 to-sage-300"></div>
+
+      <div class="phase-col relative z-10 paper-warm rounded-2xl p-5 border-2 border-transparent">
+        <div class="font-serif text-[13px] italic text-terra-400 mb-1">Descoberta</div>
+        <div class="font-serif text-2xl text-ink-600 font-light mb-3">5</div>
+        <div class="space-y-1.5">
+          <div class="text-[11px] text-ink-400 p-2 rounded-lg bg-linen-100 font-light">Mara · a ler a linhagem</div>
+          <div class="text-[11px] text-ink-400 p-2 rounded-lg bg-linen-100 font-light">Kai · entrevista Pearl</div>
+          <div class="text-[11px] text-ink-300 p-2 rounded-lg bg-linen-100 font-serif italic">3 outros a repousar</div>
+        </div>
+      </div>
+
+      <div class="phase-col relative z-10 paper-warm rounded-2xl p-5 border-2 border-transparent">
+        <div class="font-serif text-[13px] italic text-terra-400 mb-1">Sintonia</div>
+        <div class="font-serif text-2xl text-ink-600 font-light mb-3">4</div>
+        <div class="space-y-1.5">
+          <div class="text-[11px] text-ink-400 p-2 rounded-lg bg-linen-100 font-light">Léa · questão Huni Kuin</div>
+          <div class="text-[11px] text-ink-400 p-2 rounded-lg bg-linen-100 font-light">Sara · Reiki vs. isto</div>
+          <div class="text-[11px] text-ink-400 p-2 rounded-lg bg-linen-100 font-light">Mateo · a regressar</div>
+        </div>
+      </div>
+
+      <div class="phase-col relative z-10 paper-warm rounded-2xl p-5 border-2 border-transparent focused">
+        <div class="font-serif text-[13px] italic text-terra-400 mb-1">Partilha</div>
+        <div class="font-serif text-2xl text-ink-600 font-light mb-3">3</div>
+        <div class="space-y-1.5">
+          <div class="text-[11px] text-terra-500 p-2 rounded-lg font-medium" style="background: rgba(194,128,104,0.1);">Isadora · pronta para ti</div>
+          <div class="text-[11px] text-ink-400 p-2 rounded-lg bg-linen-100 font-light">Anónimo · a escrever devagar</div>
+          <div class="text-[11px] text-dusk-500 p-2 rounded-lg font-medium" style="background: rgba(187,163,160,0.15);">Thomas · em pausa, para ti</div>
+        </div>
+      </div>
+
+      <div class="phase-col relative z-10 paper-warm rounded-2xl p-5 border-2 border-transparent">
+        <div class="font-serif text-[13px] italic text-sage-500 mb-1">Reconexão</div>
+        <div class="font-serif text-2xl text-ink-600 font-light mb-3">2</div>
+        <div class="space-y-1.5">
+          <div class="text-[11px] text-sage-500 p-2 rounded-lg font-medium" style="background: rgba(156,176,125,0.1);">Elena · sessão quinta</div>
+          <div class="text-[11px] text-sage-500 p-2 rounded-lg font-medium" style="background: rgba(156,176,125,0.1);">James · 1ª sessão marcada</div>
+        </div>
+      </div>
+
+      <div class="phase-col relative z-10 paper-warm rounded-2xl p-5 border-2 border-transparent">
+        <div class="font-serif text-[13px] italic text-sage-500 mb-1">Integração</div>
+        <div class="font-serif text-2xl text-ink-600 font-light mb-3">2</div>
+        <div class="space-y-1.5">
+          <div class="text-[11px] text-amber-400 p-2 rounded-lg font-medium" style="background: rgba(212,168,98,0.12);">Amélie · dia 3 pós-sessão</div>
+          <div class="text-[11px] text-ink-400 p-2 rounded-lg bg-linen-100 font-light">David · seguimento 1ª sem. enviado</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase Details -->
+    <div class="grid grid-cols-5 gap-3 mt-4">
+      <div class="text-[10.5px] text-ink-300 leading-relaxed font-light text-center px-2">Encontraram-te. Estão a ler. Ainda sem pedido.</div>
+      <div class="text-[10.5px] text-ink-300 leading-relaxed font-light text-center px-2">Escreveram a primeira pergunta. Foi acolhida na tua voz.</div>
+      <div class="text-[10.5px] text-ink-300 leading-relaxed font-light text-center px-2">Partilharam algo terno. Agora é a tua mão.</div>
+      <div class="text-[10.5px] text-ink-300 leading-relaxed font-light text-center px-2">A sessão está marcada. Estás a preparar-te.</div>
+      <div class="text-[10.5px] text-ink-300 leading-relaxed font-light text-center px-2">Depois da sessão. Seguimentos suaves apoiam-nos.</div>
+    </div>
+  </div>
+
+  <!-- A specific person's arc -->
+  <div class="paper rounded-3xl p-7 mt-6">
+    <div class="flex items-baseline justify-between mb-5">
+      <div>
+        <h3 class="font-serif text-lg text-ink-600 font-normal">O percurso da Isadora, até agora</h3>
+        <p class="text-[12px] text-ink-300 font-serif italic mt-0.5">uma pessoa, nove dias, cuidada a cada passo</p>
+      </div>
+      <span class="tag bg-sage-400/15 text-sage-500">agora: pronta para ti</span>
+    </div>
+
+    <div class="space-y-3">
+
+      <div class="flex gap-4 items-start">
+        <div class="flex-shrink-0 w-20 text-[11px] text-ink-300 text-right font-serif italic pt-3">há 9 dias</div>
+        <div class="flex-shrink-0 mt-3"><div class="w-2.5 h-2.5 rounded-full bg-terra-300 relative"><div class="absolute inset-0 rounded-full bg-terra-300 animate-soft-pulse opacity-50"></div></div></div>
+        <div class="flex-1 paper-warm rounded-2xl p-4">
+          <div class="text-[10px] uppercase tracking-wider text-terra-400 font-semibold mb-1">Descobriu-te</div>
+          <div class="text-[13px] text-ink-500 font-light leading-relaxed">Visitou a tua página três vezes. Leu a secção Huni Kuin duas vezes. Saiu sem escrever.</div>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start">
+        <div class="flex-shrink-0 w-20 text-[11px] text-ink-300 text-right font-serif italic pt-3">há 6 dias</div>
+        <div class="flex-shrink-0 mt-3"><div class="w-2.5 h-2.5 rounded-full bg-terra-400"></div></div>
+        <div class="flex-1 paper-warm rounded-2xl p-4">
+          <div class="text-[10px] uppercase tracking-wider text-terra-400 font-semibold mb-1">Primeira mensagem</div>
+          <div class="text-[13px] text-ink-500 font-light leading-relaxed italic">"Não sei bem como perguntar isto. Ando em terapia e continuo a carregar algo."</div>
+          <div class="text-[11px] text-sage-500 mt-2 font-serif italic">→ acolhida na tua voz, em 40 segundos. sem guião. sem pressa.</div>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start">
+        <div class="flex-shrink-0 w-20 text-[11px] text-ink-300 text-right font-serif italic pt-3">há 3 dias</div>
+        <div class="flex-shrink-0 mt-3"><div class="w-2.5 h-2.5 rounded-full bg-amber-300"></div></div>
+        <div class="flex-1 paper-warm rounded-2xl p-4">
+          <div class="text-[10px] uppercase tracking-wider text-amber-400 font-semibold mb-1">Consulta profunda</div>
+          <div class="text-[13px] text-ink-500 font-light leading-relaxed">Atravessou quatro perguntas suaves — ao seu ritmo. Partilhou o seu contexto. Ninguém lhe pediu um cartão de crédito.</div>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start">
+        <div class="flex-shrink-0 w-20 text-[11px] text-ink-300 text-right font-serif italic pt-3">hoje</div>
+        <div class="flex-shrink-0 mt-3"><div class="w-2.5 h-2.5 rounded-full bg-sage-500"><div class="absolute w-2.5 h-2.5 rounded-full bg-sage-500 animate-soft-pulse"></div></div></div>
+        <div class="flex-1 paper-warm rounded-2xl p-4" style="background: rgba(156,176,125,0.08);">
+          <div class="text-[10px] uppercase tracking-wider text-sage-500 font-semibold mb-1">Pronta para ti</div>
+          <div class="text-[13px] text-ink-500 font-light leading-relaxed">O mapa vibracional dela está preparado. Não pergunta "isto vai funcionar" — pergunta <em class="text-dusk-400">se tu és a pessoa certa</em>. Uma pequena nota no teu tom é tudo do que precisa.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECÇÃO 6 · A PARTIR DA TUA VOZ (Estúdio)
+═══════════════════════════════════════════════════════════ -->
+<div id="section-studio" class="section">
+
+  <div class="paper-deep rounded-3xl p-8 mb-6">
+    <div class="flex items-start gap-6">
+      <div class="text-4xl mt-1 font-serif text-terra-400 animate-float">◌</div>
+      <div>
+        <h3 class="font-serif text-2xl font-light text-ink-600 mb-2 leading-tight">O que disseste no domingo tornou-se <em class="text-dusk-400">três coisas suaves</em>.</h3>
+        <p class="text-[14px] text-ink-400 leading-relaxed max-w-2xl font-light">Caminhaste no jardim e gravaste um pequeno pensamento. Nada foi publicado. Nada é publicado até tu assentires. Mas o campo estava pronto para levar as tuas palavras mais além no momento em que quisesses.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voice Note Player -->
+  <div class="paper rounded-3xl p-7 mb-5" style="background: linear-gradient(135deg, rgba(212,168,98,0.08), rgba(255,252,244,0.7));">
+    <div class="flex items-center gap-5">
+
+      <button class="flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center transition-all hover:scale-105" style="background: linear-gradient(135deg, #c28068, #a26249); box-shadow: 0 12px 30px -10px rgba(194,128,104,0.5);">
+        <svg class="w-6 h-6 text-linen-50 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+
+      <div class="flex-1">
+        <div class="flex items-baseline justify-between mb-1">
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.14em] text-terra-400 font-semibold">Nota de voz · Domingo 07:12</div>
+            <div class="font-serif text-[15px] text-ink-600 mt-1">"O trauma não é algo que se esfrega para fora do corpo…"</div>
+          </div>
+          <div class="text-[11px] text-ink-300 font-serif italic">2 min 14 seg</div>
+        </div>
+
+        <!-- Waveform -->
+        <div class="flex items-center gap-0.5 h-8 mt-3">
+          <div class="w-0.5 bg-terra-300 rounded-full" style="height: 40%"></div>
+          <div class="w-0.5 bg-terra-300 rounded-full" style="height: 65%"></div>
+          <div class="w-0.5 bg-terra-400 rounded-full" style="height: 80%"></div>
+          <div class="w-0.5 bg-terra-400 rounded-full" style="height: 55%"></div>
+          <div class="w-0.5 bg-terra-400 rounded-full" style="height: 90%"></div>
+          <div class="w-0.5 bg-terra-400 rounded-full" style="height: 70%"></div>
+          <div class="w-0.5 bg-terra-300 rounded-full" style="height: 45%"></div>
+          <div class="w-0.5 bg-terra-400 rounded-full" style="height: 75%"></div>
+          <div class="w-0.5 bg-terra-400 rounded-full" style="height: 60%"></div>
+          <div class="w-0.5 bg-terra-400 rounded-full" style="height: 85%"></div>
+          <div class="w-0.5 bg-terra-400 rounded-full" style="height: 50%"></div>
+          <div class="w-0.5 bg-terra-300 rounded-full" style="height: 30%"></div>
+          <div class="w-0.5 bg-terra-300 rounded-full" style="height: 65%"></div>
+          <div class="w-0.5 bg-terra-300 rounded-full" style="height: 80%"></div>
+          <div class="w-0.5 bg-terra-300 rounded-full" style="height: 45%"></div>
+          <div class="w-0.5 bg-terra-300 rounded-full" style="height: 70%"></div>
+          <div class="w-0.5 bg-terra-200 rounded-full" style="height: 40%"></div>
+          <div class="w-0.5 bg-terra-200 rounded-full" style="height: 55%"></div>
+          <div class="w-0.5 bg-terra-200 rounded-full" style="height: 30%"></div>
+          <div class="w-0.5 bg-terra-200 rounded-full" style="height: 60%"></div>
+          <div class="w-0.5 bg-terra-200 rounded-full" style="height: 45%"></div>
+          <div class="w-0.5 bg-terra-200 rounded-full" style="height: 75%"></div>
+          <div class="w-0.5 bg-terra-200 rounded-full" style="height: 55%"></div>
+          <div class="w-0.5 bg-terra-200 rounded-full" style="height: 40%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 60%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 35%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 50%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 25%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 45%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 30%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 55%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 35%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 40%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 25%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 35%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 20%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 30%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 25%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 40%"></div>
+          <div class="w-0.5 bg-terra-100 rounded-full" style="height: 20%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5 paper-warm rounded-2xl p-5">
+      <div class="text-[10px] uppercase tracking-[0.14em] text-ink-300 font-semibold mb-2">Transcrição · nas tuas próprias palavras</div>
+      <p class="font-serif text-[14.5px] text-ink-500 italic leading-[1.8] font-light">"…o trauma não é algo que se esfrega para fora do corpo. É uma frequência que o corpo está a tentar acabar de dizer. O meu trabalho não é silenciá-lo. O meu trabalho é sentar-me com o corpo enquanto ele termina a frase. E quando a frase está finalmente completa, o corpo pode descansar. A isso chamamos cura, mas na verdade é apenas… completude…"</p>
+    </div>
+  </div>
+
+  <!-- Three gentle things -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">tornou-se, se assentires</div><div class="divider-line"></div></div>
+
+  <div class="grid grid-cols-3 gap-5">
+
+    <!-- Instagram -->
+    <div class="paper rounded-3xl p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[12px] text-linen-50 font-medium" style="background: linear-gradient(135deg, #c28068, #a26249);">IG</div>
+        <div>
+          <div class="text-[12px] font-medium text-ink-500">Uma publicação de Instagram</div>
+          <div class="text-[10.5px] text-ink-300 font-serif italic">145 palavras · ideia de imagem pronta</div>
+        </div>
+      </div>
+
+      <div class="paper-warm rounded-2xl p-5 mb-4 min-h-[200px] relative">
+        <div class="absolute top-3 right-3 text-[9.5px] uppercase tracking-wider text-ink-300 font-semibold">rascunho</div>
+        <p class="font-serif text-[14px] text-ink-500 italic leading-[1.7] font-light">O corpo não está a tentar ser curado. Está a tentar terminar a frase que tem carregado há anos, por vezes há vidas.<br><br>O meu trabalho não é silenciar o que fala. O meu trabalho é sentar-me contigo enquanto ela termina. E quando a frase está completa — quando nada mais há por dizer — o corpo finalmente descansa.<br><br>A esse descanso chamamos <em class="text-dusk-400">cura</em>.</p>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-[rgba(92,80,68,0.08)]">
+        <span class="text-[10.5px] text-ink-300 font-serif italic">nada publicado ainda</span>
+        <div class="flex gap-2">
+          <button class="btn-ghost" style="font-size: 11px; padding: 4px 10px;">Editar</button>
+          <button class="btn-soft" style="font-size: 11px; padding: 4px 10px;">Partilhar quando pronta</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Follow-up -->
+    <div class="paper rounded-3xl p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[12px] text-linen-50 font-medium" style="background: linear-gradient(135deg, #8ea27a, #6b8459);">AM</div>
+        <div>
+          <div class="text-[12px] font-medium text-ink-500">Um seguimento para a Amélie</div>
+          <div class="text-[10.5px] text-ink-300 font-serif italic">82 palavras · tom afinado</div>
+        </div>
+      </div>
+
+      <div class="paper-warm rounded-2xl p-5 mb-4 min-h-[200px] relative">
+        <div class="absolute top-3 right-3 text-[9.5px] uppercase tracking-wider text-ink-300 font-semibold">rascunho</div>
+        <p class="font-serif text-[14px] text-ink-500 italic leading-[1.7] font-light">Amélie —<br><br>O sonho que partilhaste é o corpo a continuar o trabalho, em silêncio. Não precisas de o interpretar. Não precisas de o compreender ainda.<br><br>Deixa-o pousar primeiro. Deixa as imagens ficarem onde estão mais alguns dias. Depois, quando nos encontrarmos, podemos sentar-nos com elas juntas e ver o que estão a pedir.<br><br>Estou a amparar-te com cuidado. Não há nada que apressar.</p>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-[rgba(92,80,68,0.08)]">
+        <span class="text-[10.5px] text-ink-300 font-serif italic">à espera do teu aceno</span>
+        <div class="flex gap-2">
+          <button class="btn-ghost" style="font-size: 11px; padding: 4px 10px;">Editar</button>
+          <button class="btn-soft" style="font-size: 11px; padding: 4px 10px;">Enviar com cuidado</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Letter -->
+    <div class="paper rounded-3xl p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[12px] text-linen-50 font-medium" style="background: linear-gradient(135deg, #d4a862, #b7873f);">∾</div>
+        <div>
+          <div class="text-[12px] font-medium text-ink-500">Uma carta aos leitores silenciosos</div>
+          <div class="text-[10.5px] text-ink-300 font-serif italic">9 destinatários · 1 min de leitura</div>
+        </div>
+      </div>
+
+      <div class="paper-warm rounded-2xl p-5 mb-4 min-h-[200px] relative">
+        <div class="absolute top-3 right-3 text-[9.5px] uppercase tracking-wider text-ink-300 font-semibold">rascunho</div>
+        <p class="font-serif text-[14px] text-ink-500 italic leading-[1.7] font-light">Para vocês que têm lido sem escrever — isto é para vocês.<br><br>Não há nada de errado na vossa quietude. O campo não tem pressa. Se hoje lerem estas palavras e simplesmente fecharem a página, também isso é uma forma de escuta.<br><br>Quando estiverem prontos para escrever, cá estarei. Quando não estiverem, cá continuarei. <em class="text-dusk-400">O regresso ao equilíbrio não pode ser apressado.</em></p>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-[rgba(92,80,68,0.08)]">
+        <span class="text-[10.5px] text-ink-300 font-serif italic">9 leitores na lista</span>
+        <div class="flex gap-2">
+          <button class="btn-ghost" style="font-size: 11px; padding: 4px 10px;">Editar</button>
+          <button class="btn-soft" style="font-size: 11px; padding: 4px 10px;">Enviar carta</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- What else is possible -->
+  <div class="paper rounded-3xl p-7 mt-6">
+    <div class="text-[11px] uppercase tracking-[0.14em] text-ink-300 font-semibold mb-4">O que mais pode tornar-se a tua voz, quando escolheres</div>
+    <div class="grid grid-cols-4 gap-3">
+      <div class="paper-warm rounded-xl p-4 hover:border-terra-300/50 transition-all cursor-pointer">
+        <div class="text-xl mb-2">✍</div>
+        <div class="text-[12.5px] font-medium text-ink-500 mb-1">Um ensaio</div>
+        <div class="text-[11px] text-ink-300 font-light leading-relaxed">para o teu diário, para a tua comunidade, ou para o meio que te escuta</div>
+      </div>
+      <div class="paper-warm rounded-xl p-4 hover:border-terra-300/50 transition-all cursor-pointer">
+        <div class="text-xl mb-2">◉</div>
+        <div class="text-[12.5px] font-medium text-ink-500 mb-1">Um guião de vídeo curto</div>
+        <div class="text-[11px] text-ink-300 font-light leading-relaxed">para quem aprende a ver-te e a ouvir-te</div>
+      </div>
+      <div class="paper-warm rounded-xl p-4 hover:border-terra-300/50 transition-all cursor-pointer">
+        <div class="text-xl mb-2">❋</div>
+        <div class="text-[12.5px] font-medium text-ink-500 mb-1">Uma reflexão guiada</div>
+        <div class="text-[11px] text-ink-300 font-light leading-relaxed">uma pequena meditação em áudio para amparar alguém antes da sessão</div>
+      </div>
+      <div class="paper-warm rounded-xl p-4 hover:border-terra-300/50 transition-all cursor-pointer">
+        <div class="text-xl mb-2">∾</div>
+        <div class="text-[12.5px] font-medium text-ink-500 mb-1">Uma newsletter silenciosa</div>
+        <div class="text-[11px] text-ink-300 font-light leading-relaxed">mensal, lenta, apenas para quem pediu para escutar</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECÇÃO 7 · O TEU CAMPO PROTEGIDO (Energia)
+═══════════════════════════════════════════════════════════ -->
+<div id="section-energy" class="section">
+
+  <div class="paper-deep rounded-3xl p-8 mb-6">
+    <div class="flex items-start gap-6">
+      <div class="text-4xl mt-1 font-serif text-terra-400 animate-float">◐</div>
+      <div>
+        <h3 class="font-serif text-2xl font-light text-ink-600 mb-2 leading-tight">Falaste menos hoje. <em class="text-dusk-400">Recebeu-se mais.</em></h3>
+        <p class="text-[14px] text-ink-400 leading-relaxed max-w-2xl font-light">Isto não é sobre eficiência. É sobre não teres de mudar de marcha do estado de cura para o estado logístico. As coisas que te puxavam para fora foram mantidas do lado de fora da porta, com cuidado.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROI SLIDER -->
+  <div class="paper rounded-3xl p-8 mb-5">
+    <div class="flex items-baseline justify-between mb-2">
+      <h3 class="font-serif text-xl text-ink-600 font-normal">Move o cursor — vê o que pode ser devolvido a ti.</h3>
+      <div class="text-[11px] text-ink-300 font-serif italic">com base em quantas mensagens costumas amparar</div>
+    </div>
+
+    <div class="mt-7 mb-4">
+      <div class="flex items-center gap-5">
+        <span class="text-[11px] text-ink-300 font-serif italic w-20">uma semana serena</span>
+        <input type="range" id="msgSlider" min="20" max="200" value="80" class="slider-track flex-1" style="--val: 32%;" oninput="updateROI(this.value)">
+        <span class="text-[11px] text-ink-300 font-serif italic w-20 text-right">uma semana transbordante</span>
+      </div>
+      <div class="text-center mt-3">
+        <span class="font-serif text-2xl text-terra-400 font-light" id="msgCount">80</span>
+        <span class="text-[12px] text-ink-400 ml-1 font-serif italic">mensagens numa semana</span>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-text">se uma companheira ajudasse</div><div class="divider-line"></div></div>
+
+    <div class="grid grid-cols-4 gap-4 mt-5">
+      <div class="paper-warm rounded-2xl p-5 text-center">
+        <div class="font-serif text-4xl font-light text-sage-500" id="hoursReturn">6,2</div>
+        <div class="text-[11px] text-ink-400 mt-2 font-medium leading-relaxed">horas devolvidas ao teu campo por semana</div>
+      </div>
+      <div class="paper-warm rounded-2xl p-5 text-center">
+        <div class="font-serif text-4xl font-light text-terra-400" id="heldCount">68</div>
+        <div class="text-[11px] text-ink-400 mt-2 font-medium leading-relaxed">acolhidas na tua voz, sem ti</div>
+      </div>
+      <div class="paper-warm rounded-2xl p-5 text-center">
+        <div class="font-serif text-4xl font-light text-amber-400" id="presenceCount">8</div>
+        <div class="text-[11px] text-ink-400 mt-2 font-medium leading-relaxed">à espera da tua presença real</div>
+      </div>
+      <div class="paper-warm rounded-2xl p-5 text-center">
+        <div class="font-serif text-4xl font-light text-dusk-400" id="pausedCount">4</div>
+        <div class="text-[11px] text-ink-400 mt-2 font-medium leading-relaxed">momentos ternos em pausa, só para a tua mão</div>
+      </div>
+    </div>
+
+    <div class="text-center mt-6 text-[13px] text-ink-400 font-serif italic font-light leading-relaxed max-w-2xl mx-auto">
+      <span id="hoursSummary">São 6,2 horas por semana de volta ao teu campo — suficientes para dar mais duas sessões, ou para descansar, ou para não fazer nada e deixar a floresta falar. A escolha é tua.</span>
+    </div>
+  </div>
+
+  <!-- Before/After Week -->
+  <div class="paper rounded-3xl p-7 mb-5">
+    <div class="flex items-baseline justify-between mb-5">
+      <h3 class="font-serif text-xl text-ink-600 font-normal">Uma semana, desenhada de duas formas</h3>
+      <div class="toggle-pill" id="weekToggle">
+        <button class="active" onclick="toggleWeekView('before', this)">Como uma semana costumava sentir-se</button>
+        <button onclick="toggleWeekView('after', this)">Como uma semana se sente agora</button>
+      </div>
+    </div>
+
+    <div class="relative" style="height: 260px;">
+      <canvas id="weekChart"></canvas>
+    </div>
+
+    <div id="weekNote" class="mt-5 text-[13px] text-ink-400 font-serif italic font-light leading-relaxed text-center max-w-2xl mx-auto">
+      Antes: a maioria das tuas horas era passada no campo administrativo — a responder à mesma pergunta, a organizar logística, a carregar a culpa de respostas por abrir. O ouro — o verdadeiro trabalho de cura — era estreito.
+    </div>
+  </div>
+
+  <!-- What was cleared -->
+  <div class="grid grid-cols-2 gap-5">
+    <div class="paper rounded-3xl p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background: rgba(156,176,125,0.15);">
+          <svg class="w-4 h-4 text-sage-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+        </div>
+        <div>
+          <div class="text-[13px] font-medium text-ink-500">Já resolvido, antes de abrires isto</div>
+          <div class="text-[11px] text-ink-300 font-serif italic">em silêncio, enquanto dormias</div>
+        </div>
+      </div>
+      <ul class="space-y-2.5 text-[13px] text-ink-500 font-light">
+        <li class="flex items-start gap-3"><span class="text-sage-400 mt-1">·</span><span>Oito DMs a perguntar sobre detalhes de sessão e preços</span></li>
+        <li class="flex items-start gap-3"><span class="text-sage-400 mt-1">·</span><span>Três esclarecimentos de agendamento com clientes existentes</span></li>
+        <li class="flex items-start gap-3"><span class="text-sage-400 mt-1">·</span><span>Um pedido de marca, gentilmente redireccionado para o teu limite</span></li>
+        <li class="flex items-start gap-3"><span class="text-sage-400 mt-1">·</span><span>Quatro primeiros visitantes, acolhidos no teu tom</span></li>
+        <li class="flex items-start gap-3"><span class="text-sage-400 mt-1">·</span><span>Onze "o que é cura reconectiva" respondidos na tua voz</span></li>
+      </ul>
+    </div>
+
+    <div class="paper rounded-3xl p-6" style="background: linear-gradient(135deg, rgba(212,168,98,0.06), rgba(255,252,244,0.7));">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background: rgba(212,168,98,0.18);">
+          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div>
+          <div class="text-[13px] font-medium text-ink-500">Espaço mantido aberto, só para ti</div>
+          <div class="text-[11px] text-ink-300 font-serif italic">a companheira protege estes</div>
+        </div>
+      </div>
+      <ul class="space-y-2.5 text-[13px] text-ink-500 font-light">
+        <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">·</span><span>Amanhã 14–16h · as horas depois da sessão da Amélie, sem acesso à agenda</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">·</span><span>Sexta de manhã · as tuas horas de escrita, totalmente protegidas</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">·</span><span>Domingo · fechado a pedidos, a reabrir suavemente segunda-feira</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">·</span><span>A hora antes de cada sessão de trauma profundo, reservada para a tua preparação</span></li>
+        <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">·</span><span>A hora depois · para limpares o teu próprio campo</span></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECÇÃO 8 · O ACORDO
+═══════════════════════════════════════════════════════════ -->
+<div id="section-agreement" class="section">
+
+  <div class="paper-deep rounded-3xl p-8 mb-6 relative overflow-hidden">
+    <div class="leaf" style="top: 20px; right: 40px; font-size: 100px; color: #8ea27a;">❖</div>
+    <div class="flex items-start gap-6 relative">
+      <div class="text-4xl mt-1 font-serif text-terra-400 animate-float">❖</div>
+      <div>
+        <h3 class="font-serif text-2xl font-light text-ink-600 mb-2 leading-tight">O que é teu, <em class="text-dusk-400">continua a ser teu</em>.</h3>
+        <p class="text-[14px] text-ink-400 leading-relaxed max-w-2xl font-light">Uma companheira só é tão boa quanto o seu saber sobre onde avançar e onde recuar. As linhas abaixo não são regras — são o respeito que torna tudo o resto possível.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-5">
+
+    <div class="paper rounded-3xl p-7">
+      <div class="flex items-center gap-3 mb-5 pb-4 border-b border-[rgba(92,80,68,0.1)]">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: rgba(156,176,125,0.15);">
+          <svg class="w-5 h-5 text-sage-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12a8 8 0 10-16 0 8 8 0 0016 0z"/><path d="M8 12l3 3 5-5"/></svg>
+        </div>
+        <div>
+          <div class="font-serif text-lg text-ink-600">Amparado em silêncio por ti</div>
+          <div class="text-[11px] text-ink-300 font-serif italic">a companheira cuida destes com atenção</div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-linen-50 transition-all">
+          <div class="text-sage-400 text-lg flex-shrink-0 mt-0.5">◦</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">Primeiras perguntas sobre o teu trabalho</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">na tua voz, com o teu léxico, nunca genéricas</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-linen-50 transition-all">
+          <div class="text-sage-400 text-lg flex-shrink-0 mt-0.5">◦</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">Explicar a Cura Reconectiva e a tua linhagem</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">o ciclo pedagógico, sem tu te repetires</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-linen-50 transition-all">
+          <div class="text-sage-400 text-lg flex-shrink-0 mt-0.5">◦</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">Agendamentos, remarcações, logística</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">com a tua energia protegida em redor de sessões profundas</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-linen-50 transition-all">
+          <div class="text-sage-400 text-lg flex-shrink-0 mt-0.5">◦</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">Pedidos de parceria e de marca</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">mantidos no teu limite — sem mediação de 20%</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-linen-50 transition-all">
+          <div class="text-sage-400 text-lg flex-shrink-0 mt-0.5">◦</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">Seguimentos suaves pós-sessão</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">exercícios de enraizamento, metáforas da natureza, presença sem exigência</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-linen-50 transition-all">
+          <div class="text-sage-400 text-lg flex-shrink-0 mt-0.5">◦</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">Dar forma a notas de voz em conteúdo suave</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">publicações, cartas, seguimentos — nada publicado sem ti</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="paper rounded-3xl p-7" style="background: linear-gradient(145deg, rgba(187,163,160,0.06), rgba(255,252,244,0.7));">
+      <div class="flex items-center gap-3 mb-5 pb-4 border-b border-[rgba(92,80,68,0.1)]">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: rgba(122,98,98,0.15);">
+          <svg class="w-5 h-5 text-dusk-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+        </div>
+        <div>
+          <div class="font-serif text-lg text-ink-600">Apenas e sempre teu</div>
+          <div class="text-[11px] text-ink-300 font-serif italic">a companheira recua, sempre</div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-dusk-100/30 transition-all">
+          <div class="text-dusk-400 text-lg flex-shrink-0 mt-0.5">◆</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">A própria sessão de cura</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">nenhuma máquina facilita a reconexão — só o teu campo</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-dusk-100/30 transition-all">
+          <div class="text-dusk-400 text-lg flex-shrink-0 mt-0.5">◆</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">Cada primeira partilha de dor</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">receber o trauma é um ato sagrado — exige uma alma</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-dusk-100/30 transition-all">
+          <div class="text-dusk-400 text-lg flex-shrink-0 mt-0.5">◆</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">Qualquer menção a crise ou auto-dano</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">a automação pausa imediatamente — és notificada, nada mais é dito</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-dusk-100/30 transition-all">
+          <div class="text-dusk-400 text-lg flex-shrink-0 mt-0.5">◆</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">Decidir se alguém está pronto</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">as tuas visões e instintos continuam a ser a única bússola</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-dusk-100/30 transition-all">
+          <div class="text-dusk-400 text-lg flex-shrink-0 mt-0.5">◆</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">Afirmações sobre o estado vibracional de alguém</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">nunca. a companheira nunca lê o que só tu consegues ler</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-dusk-100/30 transition-all">
+          <div class="text-dusk-400 text-lg flex-shrink-0 mt-0.5">◆</div>
+          <div>
+            <div class="text-[13.5px] font-medium text-ink-500">O momento que precisa de uma alma humana</div>
+            <div class="text-[11.5px] text-ink-300 font-light mt-0.5">sempre, incondicionalmente, sem excepções</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Trust metric -->
+  <div class="paper-deep rounded-3xl p-8 mt-6 relative overflow-hidden">
+    <div class="flex items-center justify-between flex-wrap gap-6">
+      <div>
+        <div class="text-[11px] uppercase tracking-[0.14em] text-terra-400 font-semibold mb-2">O que é inegociável</div>
+        <h3 class="font-serif text-2xl font-light text-ink-600 mb-2 leading-tight">Zero respostas automáticas para <em class="text-dusk-400">luto, crise ou primeira partilha</em>.</h3>
+        <p class="text-[13.5px] text-ink-400 leading-relaxed max-w-xl font-light">Desde que a companheira começou, nenhuma máquina respondeu num momento em que um ser humano era necessário. O sinal está protegido.</p>
+      </div>
+      <div class="flex items-baseline gap-5">
+        <div class="text-center">
+          <div class="font-serif text-5xl font-light text-sage-500">0</div>
+          <div class="text-[10px] uppercase tracking-wider text-ink-300 mt-1 font-medium">violações</div>
+        </div>
+        <div class="text-center">
+          <div class="font-serif text-5xl font-light text-terra-400">100<span class="text-2xl">%</span></div>
+          <div class="text-[10px] uppercase tracking-wider text-ink-300 mt-1 font-medium">a tua mão, onde importa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Close -->
+  <div class="text-center mt-10 pt-8 border-t border-[rgba(92,80,68,0.1)]">
+    <p class="font-serif text-xl font-light italic text-ink-400 max-w-2xl mx-auto leading-relaxed mb-2">Este espaço foi construído para proteger o teu campo, não para o gerir.<br>Nada aqui é optimizado. Tudo é simplesmente <em class="text-terra-400">amparado.</em></p>
+    <div class="text-[10px] uppercase tracking-[0.22em] text-ink-300 mt-6 font-medium">uma companheira · para a guida · com cuidado</div>
+  </div>
+</div>
+
+</div>
+</main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════════════════ -->
+<script>
+// ================= SECTION SWITCHER =================
+const sections = {
+  field: { title: "O teu campo, hoje", sub: "Uma visão suave · nada é urgente" },
+  presence: { title: "O que precisa da tua mão", sub: "Apenas três presenças hoje" },
+  inbox: { title: "A caixa silenciosa", sub: "Mensagens ordenadas com cuidado, não com pressa" },
+  voice: { title: "Acolhido na tua voz", sub: "Experimenta tu mesma a companheira" },
+  journey: { title: "A chegada", sub: "Como as pessoas encontram o seu caminho até ti" },
+  studio: { title: "A partir da tua voz", sub: "As tuas palavras tornadas coisas suaves" },
+  energy: { title: "O teu campo protegido", sub: "Tempo e energia a regressarem" },
+  agreement: { title: "O acordo", sub: "Onde termina, para ti" }
+};
+
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  document.querySelectorAll('[data-section]').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-section="${name}"]`).classList.add('active');
+  if (sections[name]) {
+    document.getElementById('sectionTitle').textContent = sections[name].title;
+    document.getElementById('sectionSubtitle').textContent = sections[name].sub;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'energy' && !window.weekChartDrawn) drawWeekChart();
+}
+
+// ================= CLOCK =================
+function updateClock() {
+  const now = new Date();
+  const time = now.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('currentTime').textContent = time + ' · horas suaves';
+}
+setInterval(updateClock, 30000);
+updateClock();
+
+// ================= CLIENT CHART =================
+const clientCtx = document.getElementById('clientChart').getContext('2d');
+new Chart(clientCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Libertação de trauma', 'Em busca de reconexão', 'Mulheres da violência', 'A regressar, a integrar'],
+    datasets: [{
+      data: [42, 33, 18, 7],
+      backgroundColor: ['#c28068', '#8ea27a', '#d4a862', '#bba3a0'],
+      borderColor: '#faf5ec',
+      borderWidth: 4,
+      hoverOffset: 8,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '68%',
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: 'rgba(46,40,32,0.95)',
+        padding: 12,
+        bodyFont: { family: 'Inter', size: 12 },
+        titleFont: { family: 'Fraunces', size: 13, style: 'italic' },
+        cornerRadius: 10,
+        displayColors: false,
+        callbacks: { label: (c) => ` ${c.parsed}% · ${c.label.toLowerCase()}` }
+      }
+    }
+  }
+});
+
+// ================= INBOX =================
+const inboxData = [
+  { from: "Nora", initial: "N", lane: "held", msg: "O que é, na verdade, a cura reconectiva?", cat: "Primeira pergunta", catColor: "sage", action: "Acolhida na tua voz · 27s", tone: "98%", time: "há 2m", pulse: true },
+  { from: "Anónimo", initial: "∅", lane: "held", msg: "Trabalhas com pessoas que passaram por abuso prolongado?", cat: "Pedido de sobrevivente", catColor: "sage", action: "Acolhida com cuidado, convidada para consulta profunda", tone: "96%", time: "há 18m" },
+  { from: "Léa B.", initial: "L", lane: "held", msg: "Em que é diferente do Reiki?", cat: "Questão de linhagem", catColor: "sage", action: "Explicado no teu tom, 4 min de leitura", tone: "99%", time: "há 34m" },
+  { from: "Thomas L.", initial: "T", lane: "paused", msg: "Já não sei quanto mais consigo carregar isto.", cat: "Terno · em pausa", catColor: "dusk", action: "Automação recuou · foste notificada", tone: "só a tua voz", time: "há 6h", pulse: true },
+  { from: "Isadora M.", initial: "I", lane: "presence", msg: "Concluiu consulta profunda. Pronta para marcar.", cat: "Pronta para ti", catColor: "terra", action: "O mapa vibracional dela está preparado", tone: "aguarda-te", time: "há 1h" },
+  { from: "Amélie R.", initial: "A", lane: "presence", msg: "Um sonho veio à tona — nota de voz sobre integração.", cat: "Nota de integração", catColor: "terra", action: "Amparada · sem urgência", tone: "aguarda-te", time: "há 3h" },
+  { from: "Jordan", initial: "J", lane: "held", msg: "Pedido de parceria de marca — comissão de 20%.", cat: "Logística", catColor: "amber", action: "Redireccionado para o teu limite · com delicadeza", tone: "100%", time: "ontem" },
+  { from: "Mara C.", initial: "M", lane: "held", msg: "Pergunta de marcação para cliente existente.", cat: "Agendamento", catColor: "amber", action: "Agenda · link enviado · 5s", tone: "100%", time: "ontem" },
+  { from: "Elena", initial: "E", lane: "held", msg: "Não sei se estou pronta.", cat: "Indecisa", catColor: "sage", action: "Recebida sem contra-pergunta · sem pressão", tone: "97%", time: "ontem" },
+  { from: "Linha de apoio", initial: "✦", lane: "paused", msg: "Primeira partilha de violência.", cat: "Nunca automatizada", catColor: "dusk", action: "À espera apenas da tua mão", tone: "só a tua voz", time: "há 2d", pulse: true },
+];
+
+function renderInbox(filter = 'all') {
+  const el = document.getElementById('inboxRows');
+  el.innerHTML = '';
+  inboxData
+    .filter(r => filter === 'all' || r.lane === filter)
+    .forEach((r, i) => {
+      const row = document.createElement('div');
+      row.className = 'inbox-row grid grid-cols-12 gap-3 px-6 py-4 items-center animate-fade-in';
+      row.style.animationDelay = (i * 0.05) + 's';
+      const color = r.catColor;
+      row.innerHTML = `
+        <div class="col-span-1 flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] text-linen-50 font-medium font-serif" style="background: linear-gradient(135deg, ${color==='sage' ? '#8ea27a, #6b8459' : color==='dusk' ? '#bba3a0, #7a6262' : color==='amber' ? '#d4a862, #b7873f' : '#c28068, #a26249'});">${r.initial}</div>
+          ${r.pulse ? '<div class="w-1.5 h-1.5 rounded-full bg-terra-400 animate-soft-pulse"></div>' : ''}
+        </div>
+        <div class="col-span-4">
+          <div class="text-[13px] text-ink-500 font-medium mb-0.5">${r.from}</div>
+          <div class="text-[12px] text-ink-400 font-light leading-relaxed italic font-serif">"${r.msg}"</div>
+        </div>
+        <div class="col-span-2">
+          <span class="tag ${color==='sage' ? 'bg-sage-400/15 text-sage-500' : color==='dusk' ? 'bg-dusk-400/15 text-dusk-500' : color==='amber' ? 'bg-amber-300/20 text-amber-400' : 'bg-terra-400/15 text-terra-500'}">${r.cat}</span>
+        </div>
+        <div class="col-span-2 text-[11.5px] text-ink-400 font-light leading-relaxed">${r.action}</div>
+        <div class="col-span-2 text-[11px] ${r.tone === 'aguarda-te' || r.tone === 'só a tua voz' ? 'text-dusk-500 font-serif italic' : 'text-sage-500 font-medium'}">${r.tone}</div>
+        <div class="col-span-1 text-[11px] text-ink-300 text-right font-serif italic">${r.time}</div>
+      `;
+      el.appendChild(row);
+    });
+}
+
+function filterInbox(lane, btn) {
+  document.querySelectorAll('#section-inbox .btn-ghost').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderInbox(lane);
+}
+renderInbox();
+
+// ================= DAY SELECT =================
+function selectDay(el) {
+  document.querySelectorAll('.weekday').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+  const day = el.querySelector('.text-\\[10px\\]').textContent.trim();
+  const note = document.getElementById('daydetail');
+  const notes = {
+    'Seg': '<div class="text-[11px] uppercase tracking-wider text-terra-400 font-medium mb-2">Segunda · ontem</div>Três sessões, duas mensagens amparadas para ti que respondeste lindamente. Um começo sereno da semana.',
+    'Ter · hoje': '<div class="text-[11px] uppercase tracking-wider text-terra-400 font-medium mb-2">Terça · hoje</div>Três pessoas precisam da tua mão — Amélie, Isadora e Thomas. Catorze outras conversas estão a ser suavemente amparadas. <em class="text-dusk-400">Ninguém está a ser apressado.</em>',
+    'Qua': '<div class="text-[11px] uppercase tracking-wider text-terra-400 font-medium mb-2">Quarta</div>Duas sessões marcadas. A tarde depois das 15h está protegida — não são aceites novas marcações até quinta.',
+    'Qui': '<div class="text-[11px] uppercase tracking-wider text-terra-400 font-medium mb-2">Quinta</div>Sessão de integração com a Amélie. A companheira limpará a tua tarde automaticamente para te sentares com o trabalho.',
+    'Sex': '<div class="text-[11px] uppercase tracking-wider text-terra-400 font-medium mb-2">Sexta · horas de escrita</div>A manhã inteira está protegida. Nenhum pedido chega à tua caixa de entrada. A companheira segura tudo até segunda-feira.',
+    'Sáb': '<div class="text-[11px] uppercase tracking-wider text-terra-400 font-medium mb-2">Sábado</div>Dia livre. Ninguém pode marcar pela agenda. Se alguém escrever, é acolhido na tua voz e informado que regressas com calma na segunda.',
+    'Dom': '<div class="text-[11px] uppercase tracking-wider text-terra-400 font-medium mb-2">Domingo · descanso</div>Fechado. A caixa de entrada está a dormir. O campo é teu. A floresta espera.'
+  };
+  note.innerHTML = notes[day] || notes['Ter · hoje'];
+}
+
+// ================= VOICE INTERACTIVE =================
+function setPrompt(text) {
+  document.getElementById('voiceInput').value = text;
+}
+
+function updateTone(slider) {
+  const val = slider.value;
+  slider.style.setProperty('--val', val + '%');
+  const readout = document.getElementById('toneReadout');
+  if (val < 30) readout.textContent = 'directa e enraizada';
+  else if (val < 55) readout.textContent = 'clara, com ternura';
+  else if (val < 75) readout.textContent = 'poética e enraizada';
+  else readout.textContent = 'lírica, a partir do campo';
+}
+
+let currentLength = 'short';
+function setLength(len, btn) {
+  document.querySelectorAll('#section-voice .toggle-pill button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentLength = len;
+}
+
+function generateResponse() {
+  const input = document.getElementById('voiceInput').value.toLowerCase();
+  const tone = parseInt(document.getElementById('toneSlider').value);
+  const out = document.getElementById('voiceOutput');
+  const status = document.getElementById('voiceStatus');
+
+  status.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span><span class="text-[10px] text-ink-300 ml-2 font-serif italic">a amparar</span>';
+
+  let response = '';
+
+  if (input.includes('nunca') || input.includes('primeira vez') || input.includes('novo') || input.includes('novato')) {
+    response = tone > 55
+      ? `"Bem-vinda — e sim, podes entrar sem teres feito nada disto antes. O campo não pede formação prévia. Pede a tua disponibilidade para estares presente. Essa é a única qualificação.<br><br>A maioria das pessoas com quem me sentei nunca tinha tocado neste trabalho. Algumas vinham de anos de terapia, outras de lugar nenhum. O corpo reconhece o que está a fazer, mesmo quando a mente ainda não tem palavras.<br><br>Se quiseres, partilho contigo algumas perguntas silenciosas — não um formulário, não um teste — que a Guida usa para encontrar alguém antes da primeira sessão. Podes sentar-te com elas no teu próprio tempo."`
+      : `"Sim — não precisas de ter feito trabalho energético antes. A maioria das pessoas que vem ter comigo não fez. O trabalho não exige crença nem formação, apenas a tua disponibilidade para te sentares com o que já está lá. Se quiseres ver se te faz sentido, há algumas perguntas silenciosas que podemos percorrer juntas. Sem compromisso, só uma forma de nos encontrarmos."`;
+  } else if (input.includes('pronta') || input.includes('não sei') || input.includes('incert')) {
+    response = tone > 55
+      ? `"Querida — o facto de continuares a regressar à página é já uma forma de escuta. Não precisas de provar prontidão. Ninguém chega <em class='text-dusk-400'>pronto</em>. Chegam <em class='text-dusk-400'>curiosos</em>, e isso é sempre suficiente.<br><br>Não existe uma versão certa de ti exigida para me escreveres. Não precisas de saber o que está errado. Só precisas de saber que algo dentro de ti está a pedir para ser ouvido, em silêncio, e tu estás a escutar.<br><br>Não há nenhum próximo passo que tenhas de dar hoje. Cá estarei quando estiveres pronta para dar um. E se nunca o deres, o campo terá na mesma amparado."`
+      : `"Não precisas de estar pronta para começar. O facto de ainda estares a escutar — ainda a ler, ainda a ponderar — é já o começo. Cá estarei quando decidires. E se não decidires, a escuta continuou a ser real."`;
+  } else if (input.includes('trauma') || input.includes('ptsd') || input.includes('abuso')) {
+    response = tone > 55
+      ? `"Obrigada por me escreveres isto. O que carregas é pesado, e é pesado há muito tempo.<br><br>O meu trabalho com o trauma não é sobre removê-lo — o corpo não precisa que nada seja removido. Precisa de espaço para acabar de dizer o que tem tentado dizer. A Cura Reconectiva encontra-te no lugar onde o corpo segura a frase inacabada, e senta-se com o corpo até essa frase poder descansar.<br><br>Passei anos a estudar como as sobreviventes são recebidas no sistema de saúde. Muitas não são bem recebidas. Quero que saibas que aqui, não precisas de explicar outra vez. Não precisas de justificar. O campo recebe-te tal como és.<br><br>Se quiseres sentar-te com algumas perguntas silenciosas antes de falarmos, preparei-as. Sem pressa."`
+      : `"O que carregas é pesado, e recebo-o com cuidado. Este trabalho não tenta remover o trauma — senta-se com o corpo enquanto ele termina o que tem vindo a segurar. Aqui, não precisas de te explicar outra vez. Quando estiveres pronta, há algumas perguntas suaves que podemos percorrer juntas antes de qualquer sessão."`;
+  } else if (input.includes('violência') || input.includes('violencia') || input.includes('doméstica') || input.includes('domestica')) {
+    response = tone > 55
+      ? `"Sim. Grande parte do meu trabalho, e grande parte da minha investigação, é com mulheres que sobreviveram à violência — prolongada, silenciosa, e muitas vezes invisível.<br><br>Passei anos a estudar como as mulheres que viveram violência são recebidas, ou não recebidas, nas áreas da saúde e da cura. Sei quantas vezes a vossa dor foi descartada ou ignorada. Quero que saibas que aqui, nada é apressado.<br><br>Não precisarás de provar o que viveste. Não precisarás de reabrir feridas para justificar estares aqui. O trabalho de reconexão não é sobre re-traumatização — é sobre encontrar o corpo no lugar onde a segurança esteve ausente, e restaurar silenciosamente o que foi tirado.<br><br>Seria uma honra sentar-me contigo. Não há urgência — apenas presença, quando estiveres pronta."`
+      : `"Sim — grande parte do meu trabalho é com mulheres que sobreviveram a violência prolongada, e a minha investigação tem sido sobre como o campo da cura falha muitas vezes com elas. Aqui, não precisarás de provar o que viveste. Quando estiveres pronta, será um privilégio sentar-me contigo. Não há urgência."`;
+  } else {
+    response = tone > 55
+      ? `"Querida — o que perguntas é terno, e merece uma resposta verdadeira.<br><br>A Cura Reconectiva não é uma técnica como o Reiki. Não há imposição de mãos num padrão específico, nem símbolos para memorizar, nem sintonização para receber. Está mais perto de uma <em class='text-dusk-400'>recordação</em> — um encontro com um espectro de frequências (energia, luz, informação) que o corpo sempre soube reconhecer.<br><br>O Reiki trabalha com a energia vital que carregamos. A Cura Reconectiva trabalha com o que vem <em class='text-dusk-400'>antes</em> disso — o campo mais amplo com o qual o corpo já está em conversa. Nada é acrescentado. Algo é devolvido.<br><br>Seguro este trabalho com leveza, porque é o próprio campo que ampara. Eu não te faço nada. Sento-me com o que já está a tentar regressar a casa."`
+      : `"A Cura Reconectiva não é uma técnica como o Reiki. Não há método específico, nem símbolos, nem sintonização. É um encontro com um espectro mais amplo — energia, luz, informação — que o corpo já reconhece. O Reiki trabalha com a força vital. A Reconexão trabalha com o campo que a contém. Nada é acrescentado. Algo é devolvido."`;
+  }
+
+  setTimeout(() => {
+    out.innerHTML = '';
+    let i = 0;
+    const speed = 8;
+    const typeChunk = () => {
+      if (i < response.length) {
+        const chunk = response.substring(0, i + speed);
+        out.innerHTML = chunk.replace(/<br><br>/g, '</p><br><p>').replace(/^/, '<p>') + '</p>';
+        i += speed;
+        setTimeout(typeChunk, 18);
+      } else {
+        out.innerHTML = response.split('<br><br>').map(p => `<p>${p}</p>`).join('<br>');
+        status.innerHTML = '<div class="w-1.5 h-1.5 rounded-full bg-sage-400 animate-soft-pulse"></div><span class="text-[10px] text-ink-400 font-medium">Amparada</span>';
+      }
+    };
+    typeChunk();
+  }, 700);
+}
+
+// ================= ROI SLIDER =================
+function updateROI(val) {
+  const n = parseInt(val);
+  const percent = ((n - 20) / (200 - 20)) * 100;
+  document.getElementById('msgSlider').style.setProperty('--val', percent + '%');
+  document.getElementById('msgCount').textContent = n;
+
+  // Approximate distribution
+  const held = Math.round(n * 0.72);
+  const presence = Math.round(n * 0.15);
+  const paused = Math.round(n * 0.05);
+  const hours = (n * 0.08).toFixed(1).replace('.', ',');
+
+  document.getElementById('hoursReturn').textContent = hours;
+  document.getElementById('heldCount').textContent = held;
+  document.getElementById('presenceCount').textContent = presence;
+  document.getElementById('pausedCount').textContent = paused;
+
+  let msg = '';
+  if (n < 40) msg = `São ${hours} horas por semana de volta ao teu campo — numa semana mais serena, este é o espaço para mais uma sessão, ou um longo passeio, ou simplesmente não precisares de ir ver o telemóvel.`;
+  else if (n < 100) msg = `São ${hours} horas por semana de volta ao teu campo — suficientes para dar mais duas sessões, ou para descansar, ou para não fazer nada e deixar a floresta falar. A escolha é tua.`;
+  else if (n < 160) msg = `São ${hours} horas por semana devolvidas — praticamente um dia inteiro de presença. Numa semana intensa, é isto que te mantém no teu campo em vez de na logística.`;
+  else msg = `São ${hours} horas por semana — mais do que um dia inteiro. Em semanas assim, esta companheira não é uma ferramenta. É o que permite ao trabalho sobreviver.`;
+  document.getElementById('hoursSummary').textContent = msg;
+}
+
+// ================= WEEK CHART =================
+window.weekChartDrawn = false;
+let weekChartInstance = null;
+function drawWeekChart(mode = 'before') {
+  const ctx = document.getElementById('weekChart').getContext('2d');
+  if (weekChartInstance) weekChartInstance.destroy();
+
+  const before = {
+    admin: [3.5, 4.2, 3.8, 4.5, 3.9, 2.5, 1.5],
+    healing: [2, 2.5, 2, 3, 2.5, 0, 0],
+    rest: [0.5, 0.3, 0.5, 0.5, 0.5, 2, 5]
+  };
+  const after = {
+    admin: [0.8, 1.0, 0.9, 1.1, 0.7, 0.3, 0.1],
+    healing: [3.5, 4, 3.5, 4.5, 3.8, 1.5, 0],
+    rest: [2, 2.2, 2.1, 2.5, 2.9, 4, 6.5]
+  };
+  const data = mode === 'before' ? before : after;
+
+  weekChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+      datasets: [
+        { label: 'Admin / caixa de entrada', data: data.admin, backgroundColor: 'rgba(187,163,160,0.6)', borderRadius: 6, stack: 'a' },
+        { label: 'Trabalho de cura', data: data.healing, backgroundColor: 'rgba(212,168,98,0.75)', borderRadius: 6, stack: 'a' },
+        { label: 'Descanso / o teu campo', data: data.rest, backgroundColor: 'rgba(142,162,122,0.7)', borderRadius: 6, stack: 'a' }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Inter', size: 11 }, color: '#5c5044', padding: 18, boxWidth: 10, boxHeight: 10 } },
+        tooltip: { backgroundColor: 'rgba(46,40,32,0.95)', cornerRadius: 10, padding: 12, titleFont: { family: 'Fraunces', size: 13, style: 'italic' }, bodyFont: { family: 'Inter', size: 12 } }
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { color: '#8c7d66', font: { family: 'Inter', size: 11 } } },
+        y: { stacked: true, grid: { color: 'rgba(92,80,68,0.06)' }, ticks: { color: '#8c7d66', font: { family: 'Inter', size: 11 }, callback: (v) => v + 'h' }, max: 8 }
+      }
+    }
+  });
+  window.weekChartDrawn = true;
+}
+
+function toggleWeekView(mode, btn) {
+  document.querySelectorAll('#weekToggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  drawWeekChart(mode);
+  const note = document.getElementById('weekNote');
+  if (mode === 'before') {
+    note.innerHTML = 'Antes: a maioria das tuas horas era passada no campo administrativo — a responder à mesma pergunta, a organizar logística, a carregar a culpa de respostas por abrir. O ouro — o verdadeiro trabalho de cura — era estreito.';
+  } else {
+    note.innerHTML = 'Agora: o administrativo é mantido em silêncio nas margens. O ouro alargou-se — há espaço para mais cura, mais descanso, mais do teu campo. O domingo permanece sagrado. Nada é espremido.';
+  }
+}
+
+// Delay chart draw until section is visible
+document.addEventListener('DOMContentLoaded', () => {
+  // Pre-render if already on energy
+  setTimeout(() => { if (document.getElementById('section-energy').classList.contains('active')) drawWeekChart(); }, 200);
+});
+</script>
+
+</body>
+</html>
